@@ -1,0 +1,60 @@
+{
+  "observedAt": "2026-12-25T10:34:15.759Z",
+  "environment": "Local Anvil EVM with loopback HTTP mirror",
+  "chainId": 31337,
+  "local": true,
+  "bscFinality": false,
+  "nymRouted": false,
+  "contract": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "tokenId": 103,
+  "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "newOwner": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+  "tokenURI": "https://raw.githubusercontent.com/openai-lover/one-more-request/8b50823944ab1930414e3c7186984c71f8ede65f/public/metadata.json",
+  "sha256": "6f5750628a82b5ccabae8a8de882c365425f9f2358912fdd98bd934d27da0f28",
+  "H1": 1,
+  "H2": 2,
+  "deployHash": "0xc9ebcc5b21fc3ef740708825bd0f131890aba09cd038c471fa566625d6676315",
+  "transferHash": "0x46a97df4c16c70fae44d4d641ee8fa1a238ee0d89b1c5e4ae022ce458eaa5531",
+  "transferEvent": {
+    "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "tokenId": "103"
+  },
+  "before": {
+    "blockNumber": 1,
+    "blockHash": "0xad49618d1b12b10c373401a9242634b0d83a46fb3d12d8c488c33c21032bc6e9",
+    "stable": true,
+    "viewer": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "visible": true,
+    "metadataRequests": 1,
+    "imageRequests": 1,
+    "renderableBytes": 17377,
+    "inspectionMs": 8.1
+  },
+  "after": {
+    "blockNumber": 2,
+    "blockHash": "0xac1fb781e85619cb714440280a78064b227792fdb355f4f5371e6b6a6302196c",
+    "stable": true,
+    "viewer": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "owner": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "visible": false,
+    "metadataRequests": 0,
+    "imageRequests": 0,
+    "renderableBytes": 0,
+    "inspectionMs": 1.1
+  },
+  "newOwnerControl": {
+    "blockNumber": 2,
+    "blockHash": "0xac1fb781e85619cb714440280a78064b227792fdb355f4f5371e6b6a6302196c",
+    "stable": true,
+    "viewer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "owner": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "visible": true,
+    "metadataRequests": 1,
+    "imageRequests": 1,
+    "renderableBytes": 17377,
+    "inspectionMs": 2.3
+  },
+  "limits": "Locally mined blocks. No BSC finality, Nym routing, remote origin, public receipt or browser blob retention tested."
+}

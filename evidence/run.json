@@ -1,0 +1,62 @@
+{
+  "Direct": {
+    "RPC": {
+      "attempted": 30,
+      "ok": 30,
+      "missing": 0,
+      "median": 82,
+      "p95": 88
+    },
+    "metadata": {
+      "attempted": 30,
+      "ok": 30,
+      "missing": 0,
+      "median": 8,
+      "p95": 10
+    },
+    "PNG": {
+      "attempted": 30,
+      "ok": 30,
+      "missing": 0,
+      "median": 9.5,
+      "p95": 11
+    },
+    "batch": {
+      "attempted": 30,
+      "ok": 30,
+      "missing": 0,
+      "median": 103,
+      "p95": 107
+    }
+  },
+  "Nym": {
+    "RPC": {
+      "attempted": 30,
+      "ok": 30,
+      "missing": 0,
+      "median": 816,
+      "p95": 1423
+    },
+    "metadata": {
+      "attempted": 30,
+      "ok": 30,
+      "missing": 0,
+      "median": 740,
+      "p95": 2002
+    },
+    "PNG": {
+      "attempted": 30,
+      "ok": 30,
+      "missing": 0,
+      "median": 2519.5,
+      "p95": 4310
+    },
+    "batch": {
+      "attempted": 30,
+      "ok": 30,
+      "missing": 0,
+      "median": 4117.5,
+      "p95": 7636
+    }
+  }
+}

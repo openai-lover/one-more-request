@@ -1,0 +1,1 @@
+{"name":"beacon-transfer","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node demo.mjs"},"dependencies":{"@foundry-rs/anvil":"^1.7.1","@openzeppelin/contracts":"^5.6.1","solc":"^0.8.30","viem":"^2.58.15"}}

@@ -5,3 +5,4 @@ dist/
 *.private.*
 .DS_Store
 *.webm
+.compat/

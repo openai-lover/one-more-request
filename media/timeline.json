@@ -1,0 +1,188 @@
+{
+  "title": "One More Request",
+  "duration": 135,
+  "actions": [
+    [
+      0.35,
+      "click",
+      "[data-run]"
+    ],
+    [
+      45,
+      "click",
+      "[data-evidence]"
+    ],
+    [
+      96.5,
+      "click",
+      "[data-close]"
+    ],
+    [
+      97,
+      "click",
+      "[data-direct]"
+    ],
+    [
+      107,
+      "click",
+      "[data-fault]"
+    ],
+    [
+      115,
+      "click",
+      "[data-evidence]"
+    ],
+    [
+      122,
+      "click",
+      "[data-close]"
+    ]
+  ],
+  "thumb": 24,
+  "checks": [
+    2,
+    20,
+    40,
+    62,
+    92,
+    134
+  ],
+  "viewport": [
+    1440,
+    720
+  ],
+  "replayHz": 2,
+  "captions": [
+    [
+      0,
+      4,
+      "Three copies of one picture."
+    ],
+    [
+      4,
+      8,
+      "Who sees both my IP and the card I chose?"
+    ],
+    [
+      8,
+      13,
+      "In this simulation, the image host sees both."
+    ],
+    [
+      13,
+      18,
+      "A proxy hides my address from the host, but it still sees both clues."
+    ],
+    [
+      18,
+      22,
+      "With Nym, the entry gateway sees my IP."
+    ],
+    [
+      22,
+      27,
+      "The host sees the path and an exit address."
+    ],
+    [
+      27,
+      32,
+      "Now transfer the card in our test case."
+    ],
+    [
+      32,
+      37,
+      "The old wallet checks ownership and skips both files."
+    ],
+    [
+      37,
+      41,
+      "Remove one observation. The picture still looks right."
+    ],
+    [
+      41,
+      45,
+      "Would you ship this build?"
+    ],
+    [
+      45,
+      51,
+      "Now open the measurements. This is a separate browser test."
+    ],
+    [
+      51,
+      57,
+      "We used the Nym software to fetch a test image and a finalized header."
+    ],
+    [
+      57,
+      63,
+      "That first tunnel took thirty one seconds to open."
+    ],
+    [
+      63,
+      69,
+      "For the benchmark we used our own image and a fresh session."
+    ],
+    [
+      69,
+      74,
+      "We alternated the order of thirty paired runs."
+    ],
+    [
+      74,
+      80,
+      "Those calls covered a testnet chain ID, metadata, and a small image."
+    ],
+    [
+      80,
+      85,
+      "An address change alone would tell us very little."
+    ],
+    [
+      85,
+      91,
+      "We still need matched evidence from the destinations and the browser."
+    ],
+    [
+      91,
+      97,
+      "The host can see a path. The entry gateway can see a visitor."
+    ],
+    [
+      97,
+      101,
+      "Try a direct image load in the rule test."
+    ],
+    [
+      101,
+      107,
+      "Even if the browser blocks the request, the attempt fails the build."
+    ],
+    [
+      107,
+      111,
+      "Missing observations have a different consequence."
+    ],
+    [
+      111,
+      116,
+      "The test holds the release until the evidence is complete."
+    ],
+    [
+      116,
+      122,
+      "In our sample, the slow end of the Nym comparison was about eight seconds."
+    ],
+    [
+      122,
+      128,
+      "This protects a network path. Wallet addresses can still be public."
+    ],
+    [
+      128,
+      135,
+      "Run the comparison. Which observer could put both clues together?"
+    ]
+  ],
+  "website": "one-more-request-kyuminkim.vercel.app"
+}

@@ -1,0 +1,81 @@
+{
+  "startedAt": "2026-12-25T10:29:30.072Z",
+  "updated": "2026-12-25T10:32:23.285Z",
+  "hash": "bc1b2600e79c9f8353175c34d76948beba7cf66d0dc54db5291daf9f9f3d412c",
+  "chrome": "159.0.8154.113",
+  "first": {
+    "route": "Nym",
+    "stage": "setup",
+    "result": "success",
+    "ms": 13220
+  },
+  "control": [
+    [
+      0,
+      "Direct",
+      "Direct",
+      "RPC",
+      "success",
+      226,
+      "2026-12-25T10:29:44.581Z",
+      709
+    ],
+    [
+      0,
+      "Direct",
+      "Direct",
+      "metadata",
+      "success",
+      252,
+      "2026-12-25T10:29:44.810Z",
+      709
+    ],
+    [
+      0,
+      "Direct",
+      "Direct",
+      "PNG",
+      "success",
+      227,
+      "2026-12-25T10:29:45.062Z",
+      709
+    ],
+    [
+      0,
+      "Direct",
+      "Nym",
+      "RPC",
+      "success",
+      10131,
+      "2026-12-25T10:29:45.291Z",
+      17518
+    ],
+    [
+      0,
+      "Direct",
+      "Nym",
+      "metadata",
+      "success",
+      5758,
+      "2026-12-25T10:29:55.422Z",
+      17518
+    ],
+    [
+      0,
+      "Direct",
+      "Nym",
+      "PNG",
+      "success",
+      1625,
+      "2026-12-25T10:30:01.183Z",
+      17518
+    ],
+    {
+      "route": "Nym",
+      "stage": "stop",
+      "result": "success",
+      "ms": 3
+    }
+  ],
+  "scope": "Isolated compatibility benchmark. Public RPC chain ID, pinned test metadata and PNG. No ownership proof, echo, collector or token transfer."
+}

@@ -1,0 +1,6 @@
+<!doctype html><title>Isolated IPv4 comparison</title><script type="module">
+import {setupMixTunnel,mixFetch,disconnectMixTunnel} from '@nymproject/mix-fetch'
+window.init=()=>setupMixTunnel({forceTls:true})
+window.echo=async()=>{const r=await mixFetch('https://api.ipify.org',{redirect:'error',signal:AbortSignal.timeout(45000)});return r.ok?await r.text():''}
+window.stopTunnel=()=>disconnectMixTunnel()
+</script>

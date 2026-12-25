@@ -1,0 +1,14 @@
+{
+  "observedAt": "2026-12-25T10:39:27.299Z",
+  "scope": "Offline comparison tests with documentation-only addresses",
+  "synthetic": {
+    "passed": 6,
+    "failed": 0
+  },
+  "topology": "https://validator.nymtech.net/api/v1/unstable/nym-nodes/skimmed/exit-gateways/all",
+  "directAttempts": 0,
+  "tunneledEchoAttempts": 0,
+  "result": "inconclusive",
+  "matched": null,
+  "reason": "Offline unit test. No source address measured. The topology alone cannot attest a specific route."
+}
