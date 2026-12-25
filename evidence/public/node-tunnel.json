@@ -1,0 +1,66 @@
+{
+  "startedAt": "2026-12-25T11:26:50.374Z",
+  "runtime": "v25.9.0",
+  "referenceSha256": "073fd174cb2cc60757a003eadfc6a01cf9427bbcd8258e0f21b4e18285214ea2",
+  "release": "HOLD",
+  "scope": "Isolated Node SDK observation. A fresh public endpoint is attempted only after disconnect. No independent origin, exit attribution, browser or ownership evidence.",
+  "monitor": {
+    "sentinels": 2,
+    "bootstrap": 7,
+    "blockedFetch": 0,
+    "directDataHttp": 0,
+    "secureSockets": 2,
+    "afterDisconnectSockets": 0
+  },
+  "steps": [
+    {
+      "name": "setup",
+      "ms": 11657,
+      "state": "ready"
+    },
+    {
+      "name": "chain",
+      "ms": 24846,
+      "chain": 97
+    },
+    {
+      "name": "header",
+      "ms": 855,
+      "height": 150518540,
+      "hash": "0x78fe6974424bba5f91b3e0066a181baca780d4cf4e0ca9fef3840803607aaf1d"
+    },
+    {
+      "name": "metadata",
+      "ms": 6838,
+      "bytes": 123,
+      "sha256": "dc26cff8cad89b16827a0661ae459ff0de0da8f35871cd6380ecb0a8706b3a1b"
+    },
+    {
+      "name": "png",
+      "ms": 1317,
+      "bytes": 17377,
+      "sha256": "6f5750628a82b5ccabae8a8de882c365425f9f2358912fdd98bd934d27da0f28"
+    },
+    {
+      "name": "header-repeat",
+      "ms": 1694,
+      "height": 150518540,
+      "hash": "0x78fe6974424bba5f91b3e0066a181baca780d4cf4e0ca9fef3840803607aaf1d"
+    },
+    {
+      "name": "disconnect",
+      "ms": 3,
+      "state": "shutdown"
+    },
+    {
+      "name": "fresh-host",
+      "ms": 1,
+      "state": "shutdown",
+      "response": false,
+      "category": "closed transport"
+    }
+  ],
+  "windowMs": 5000,
+  "ms": 52227,
+  "finishedAt": "2026-12-25T11:27:42.601Z"
+}

@@ -1,3 +1,15 @@
+# Account check · SUBMITTED
+
+2026-12-25 UTC · [Website](https://one-more-request-kyuminkim.vercel.app/) · [Pitch](https://one-more-request-kyuminkim.vercel.app/pitch.mp4) · [X post](https://x.com/bakincoin/status/2136419838977568952) · [Event](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon)
+
+The [HackQuest project](https://www.hackquest.io/ko/projects/One-More-Request) received a submission success message for Nym. The BNB Privacy Hackathon dashboard listed this entry. The saved four URLs and both track selections matched on reopening. Judging eligibility and prize results are separate.
+
+The Node SDK tunnel replayed BSC 97 block 150518540 and both files. The block hash matched the saved browser observation and two direct RPCs. A new request was rejected after disconnect. [Limits and timings](../ROUTING_REPORT.md).
+
+[Form fields](form.en.md) · [Link record](links.json). The introductory post was verified in the publishing account. Anonymous access to X can vary. No live payment or public chain write.
+
+## Earlier event and technical review
+
 # Public event checks
 
 Read on 2026-12-25 at 10:20 UTC. This record covers published rules only. Account status, dashboard notices, required form fields beyond public instructions and any actual receipts require separate confirmation.
@@ -21,7 +33,7 @@ Use the linked HackQuest brief for the selected partner. The following checks co
 | Same echo | [First](../evidence/public/echo-first.json) and [second](../evidence/public/exit.json) | The first comparison was inconclusive. The second pair differed and matched a fresh exit list. Independent of other runs. |
 | BNB functionality | [Deployed sample](../evidence/public/deployed.json), [follow-up](../evidence/public/deployed-recheck.json) and [ERC-721 test](../contracts/README.md) | One completed read and one inconclusive retry in those builds. Only a local ownership transfer. |
 | Leakage tests | [Policy](../src/policy.ts) | Synthetic decision matrix. No claim of complete traffic isolation. |
-| Entry | [Draft](form.en.md) and [link record](links.json) | The platform account and form order remain unconfirmed. No X permalink or event receipt. |
+| Entry | [Draft](form.en.md) and [link record](links.json) | See the saved form and account check above. |
 
 The [final isolated public run](../evidence/public/deployed-final.json) completed a read at block 150521791 and verified the PNG. The separate [shutdown experiment](../evidence/lifecycle/result.json) rejected one request for a previously unread image. The release still lacks independent origin records and a matched testnet transfer.
 
@@ -29,4 +41,4 @@ The [final isolated public run](../evidence/public/deployed-final.json) complete
 
 [Source](https://github.com/openai-lover/one-more-request) · [Demo](https://one-more-request-kyuminkim.vercel.app/) · [Pitch](https://one-more-request-kyuminkim.vercel.app/pitch.mp4) · [Recorded checks](../deployments/release.json)
 
-Two signed-out Chrome viewports completed the replay, evidence, fault and restart checks. The public MP4 matched the local SHA-256 digest and reached the end in accelerated muted playback. The app and media show limited demonstrations. The X introduction, account-specific eligibility, linked project and final event confirmation are outstanding.
+Two signed-out Chrome viewports completed the replay, evidence, fault and restart checks. The public MP4 matched the local SHA-256 digest and reached the end in accelerated muted playback. The app and media show limited demonstrations. See the dated submission record above for the current status.

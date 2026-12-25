@@ -57,3 +57,41 @@ These were three revisions of the same feature. Between the second and last chec
 ## New asset after shutdown
 
 In a [separate browser lab](evidence/lifecycle/README.md) we consumed and validated the entire 123-byte metadata response. After explicit disconnection the SDK reported shutdown. The first request for the PNG in that fresh document failed with a closed transport in 0.8 ms. Both loopback controls were observed. During five seconds after the attempt no direct request or CSP violation was observed. [One recorded run](evidence/lifecycle/result.json) cannot rule out every worker or origin-side transmission. This test does not use the deployed bundle.
+
+## Checking the recorded Nym reads
+
+On 25 December 2026 at 11:25 UTC, a separate Node client asked [BNB Chain's dataseed](https://bsc-testnet-dataseed.bnbchain.org/) and [PublicNode](https://bsc-testnet-rpc.publicnode.com/) for chain 97, a finalized height and three historical blocks. Both providers reported a finalized tip beyond all three. They returned identical block numbers, hashes and timestamps. The direct comparison also matched 123 bytes of metadata and 17,377 PNG bytes from the [pinned public files](https://github.com/openai-lover/one-more-request/tree/8b50823944ab1930414e3c7186984c71f8ede65f/public) against local SHA-256 values. It took 742 ms excluding the offline rebuild. This is separate from the browser measurements.
+
+| Evidence | What was retained | What could be checked |
+| --- | --- | --- |
+| [Original Nym compatibility read](evidence/public/compatibility.json) | Height 150518540 and block hash | Both providers reproduced the [original hash](https://testnet.bscscan.com/block/150518540). |
+| [First deployed read](evidence/public/deployed.json) | Height 150521052 | Both providers agree now. No original hash was saved. |
+| [Incomplete deployed read](evidence/public/deployed-recheck.json) | No image or height | It remains inconclusive. |
+| [Final deployed read](evidence/public/deployed-final.json) | Height 150521791 | Both providers agree now. No original hash was saved. |
+
+A [local verification](scripts/read-evidence.mjs) rebuilds the benchmark and shutdown JavaScript bundles in memory. Their digests matched the original measurements. It checks the SDK entry, version lock, lifecycle client, response header configuration, PNG validator and the shutdown controls. It validates all 180 warm observations in alternating order and recomputes the median and p95 for eight timing groups. The [saved comparison](evidence/public/read-check.json) contains the input hashes. These detect changes relative to that record. The record is unsigned and cannot attest to the original network path.
+
+Run `node scripts/read-evidence.mjs` offline after installing dependencies. The optional `--online` flag directly contacts the two public testnet RPCs and raw.githubusercontent.com from a separate Node process. Those hosts can see the caller's connection. It submits no wallet data and performs no echo lookup. It does not use the deployed app, run automatically on a tunnel failure or contribute to the benchmark. Compare fresh output with the saved record without overwriting that record. Changing lab evidence through a new measurement intentionally invalidates the old comparison.
+
+## A fresh Nym tunnel in Node
+
+A [separate run](evidence/public/node-tunnel.json) on 25 December 2026 at 11:26:50 UTC used Node 25.9.0, @nymproject/mix-fetch 3.1.2 and mix-tunnel 0.3.7. The tunnel used TLS and the SDK's default traffic protections. The Node runtime keeps its temporary tunnel identity in memory. It uses a different execution environment from the browser worker. The process read a fixed historical block, with the comparison file's digest recorded alongside the result.
+
+| Operation in sequence | Elapsed | Observation |
+| --- | ---: | --- |
+| Open tunnel | 11,657 ms | Ready |
+| Check BSC chain | 24,846 ms | Chain 97 |
+| Read historical header | 855 ms | Block 150518540, matching the original Chrome hash and both direct providers |
+| Consume metadata | 6,838 ms | 123 bytes, SHA-256 matched |
+| Validate PNG | 1,317 ms | 17,377 bytes, SHA-256 matched |
+| Read same header | 1,694 ms | Same hash |
+| Disconnect | 3 ms | SDK reported shutdown |
+| First call to a different RPC host in this process | 1 ms | Closed transport, no response |
+
+Total wall time was 52,227 ms including a five-second observation window. All active reads used mixFetch. The public testnet dataseed served the chain and header checks. The fixture host was raw.githubusercontent.com. The attempted request after shutdown targeted bsc-testnet-rpc.publicnode.com. The earlier direct comparison ran in a separate process.
+
+The [observer](scripts/nym-node.mjs) wraps outer fetch before loading the SDK. Only validator.nymtech.net is allowed for bootstrap. Two local sentinel attempts were blocked before network use. We counted seven validator requests and two secure WebSocket constructions. No blocked direct data fetch, matching Undici HTTP creation event or post-disconnect WebSocket construction was observed. An in-process monitor can miss other networking paths. Socket construction alone does not demonstrate successful connection. There is no origin collector, independent exit match, new browser run, IP echo, transfer or wallet action in this check.
+
+Run `node scripts/nym-node.mjs --live` from the installed project root to open another tunnel on a consenting test device. It sends only fixed test reads. The validator and entry gateway can observe a connection. The isolated process sets a 105-second deadline, masks console messages and exits after writing one aggregate record. A timeout is inconclusive and does not prove cancellation. Keep any fresh output separate from the original evidence.
+
+The [offline record check](scripts/node-record.mjs) requires the original comparison bytes, valid sequence, both historical hash matches, both file matches, shutdown, the expected rejection, two controls and the observation window. A visible direct data request takes precedence over incomplete evidence. The overall release decision remains HOLD.

@@ -1,5 +1,29 @@
 # One More Request
 
+## HackQuest entry fields
+
+BNB Privacy Hackathon · SUBMITTED · 2026-12-25 UTC
+
+Project — One More Request
+
+Prize track — Nym
+
+Codebase URL — https://github.com/openai-lover/one-more-request
+
+App website URL — https://one-more-request-kyuminkim.vercel.app/
+
+URL of your X post introducing the product — https://x.com/bakincoin/status/2136419838977568952
+
+Video pitch URL — https://one-more-request-kyuminkim.vercel.app/pitch.mp4
+
+Custom Track — Nym
+
+The [HackQuest project](https://www.hackquest.io/ko/projects/One-More-Request) received a submission success message for Nym. The BNB Privacy Hackathon dashboard listed this entry. The saved four URLs and both track selections matched on reopening. Judging eligibility and prize results are separate.
+
+The Node SDK tunnel replayed BSC 97 block 150518540 and both files. The block hash matched the saved browser observation and two direct RPCs. A new request was rejected after disconnect. [Limits and timings](../ROUTING_REPORT.md).
+
+## Supporting project description
+
 Nym · KYUMIN KIM · Solo
 
 **Same picture. Who sees both?**
@@ -26,4 +50,4 @@ The public view is an illustration. The ownership change ran on a private local 
 
 [Website](https://one-more-request-kyuminkim.vercel.app/) · [Pitch](https://one-more-request-kyuminkim.vercel.app/pitch.mp4) · [Source](https://github.com/openai-lover/one-more-request) · [Verification](https://github.com/openai-lover/one-more-request/blob/main/submission/requirements.md)
 
-English copy prepared for review. Check the authenticated form before submitting. OpenAI tools assisted with development and media. No final event registration or acceptance is asserted.
+OpenAI tools assisted with implementation and media.
