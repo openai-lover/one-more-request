@@ -1,0 +1,104 @@
+{
+  "sourceCommit": "b2b1d2ab3a433b76ffd3b8ababcdfa14df50125e",
+  "repository": "https://github.com/openai-lover/one-more-request",
+  "website": "https://one-more-request-kyuminkim.vercel.app/",
+  "readyUTC": "2026-12-25T10:46:54.678000+00:00",
+  "deploymentId": "dpl_BDN942TqHzfXnby4fwYo6cbGtfGj",
+  "environment": "Vercel static production demo",
+  "build": [
+    "npm ci --no-fund --no-audit",
+    "npm run build",
+    "cp media/pitch.mp4 media/captions.en.srt media/thumbnail.png dist/"
+  ],
+  "chainWrites": 0,
+  "review": "Manual recreation of the deployment requires the pinned source, not a moving branch.",
+  "publicChecks": {
+    "slug": "one-more-request",
+    "url": "https://one-more-request-kyuminkim.vercel.app/",
+    "browser": "159.0.8154.113",
+    "app": [
+      {
+        "checkedAt": "2026-12-25T10:47:30.964Z",
+        "viewport": [
+          1440,
+          900
+        ],
+        "status": "verified",
+        "networkErrors": [],
+        "pageErrors": [],
+        "externalHosts": [],
+        "captureMode": "Browser timer replay. No protocol latency measured.",
+        "http": 200,
+        "csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://validator.nymtech.net wss:; worker-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        "title": "One More Request · Nym",
+        "redirected": false,
+        "hardReload": true,
+        "initial": "One More Request Inspect evidence Try Nym live ↗ Who sees both? One collectible, three routes. Who can link your IP to the image you chose? Run the comparison Beacon Island Illustration · Synthetic rehearsal 3 local copies · 1 digest Direct image SHA-256 · 72f533c136 Observer Your IP Path Image host Yes Yes Reveal who sees each clue Image proxy SHA-256 · 72f533c136 Observer Your IP Path Proxy Yes Yes Image host — Yes Reveal who sees each clue Nym mixnet SHA-256 · 72f533c136 Observer Your IP Path Entry gateway Yes — Image host — Yes Reveal who sees each clue Would you ship this viewer? Follow the visitor’s IP and the image path through each ro",
+        "overflowAt": [],
+        "middle": "One More Request Inspect evidence Try Nym live ↗ Who sees both? One collectible, three routes. Who can link your IP to the image you chose? Pause Beacon Island Illustration · Synthetic rehearsal 3 local copies · 1 digest Direct image ✓ Match · 72f533c136 Observer Your IP Path Image host Yes Yes Image proxy ✓ Match · 72f533c136 Observer Your IP Path Proxy Yes Yes Image host — Yes Nym mixnet ✓ Match · 72f533c136 Observer Your IP Path Entry gateway Yes — Image host — Yes One operator gets both clues A proxy hides your IP from the host. The proxy itself still sees the image path. By design Next step Restart Remove evidence Test direct load Networ",
+        "final": "One More Request Inspect evidence Try Nym live ↗ Who sees both? One collectible, three routes. Who can link your IP to the image you chose? Replay Beacon Island Illustration · Synthetic rehearsal 3 local copies · 1 digest Direct image ✓ Match · 72f533c136 Observer Your IP Path Image host Yes Yes Image proxy ✓ Match · 72f533c136 Observer Your IP Path Proxy Yes Yes Image host — Yes Nym mixnet ✓ Match · 72f533c136 Observer Your IP Path Entry gateway Yes — Image host — Yes Evidence incomplete · Hold release We removed one image observation. The picture still looks right. The release check cannot pass. Fault injection · HOLD Next step Restart Rest",
+        "changed": true,
+        "evidence": "Close ✕ Routing evidence Recorded · Chrome 159 · BSC testnet 97 2026-12-25T10:29:30 UTC · 30 pairs · setup 13220 ms Service Direct Nym Chain ID 82 / 88 816 / 1423 Metadata 8 / 10 740 / 2002 PNG 9.5 / 11 2519.5 / 4310 All three 103 / 107 4117.5 / 7636 Median / p95 in ms · 30 of 30 batches per route. No rendering or ownership calls in these timings. Independent echo · Different source. Matched a listed exit. No raw address saved. First separate probe · 31032 ms setup. Finalized header 150518540. Local EVM · Token 103 changed owner. The old wallet made zero file requests after transfer. This was a separate local test. Release on hold. No combined destination records and testnet transfer. The orange outlines model joint visibility. Independent OHTTP relays could also split the clues. Full print digest",
+        "evidenceOpened": true,
+        "fault": "One More Request Inspect evidence Try Nym live ↗ Who sees both? One collectible, three routes. Who can link your IP to the image you chose? Resume Beacon Island Illustration · Synthetic rehearsal 3 local copies · 1 digest Direct image ✓ Match · 72f533c136 Observer Your IP Path Image host Yes Yes Image proxy ✓ Match · 72f533c136 Observer Your IP Path Proxy Yes Yes Image host — Yes Nym mixnet ✓ Match · 72f533c136 Observer Your IP Path Entry gateway Yes — Image host — Yes The old wallet skips both files Token 103 changed hands. Metadata 1 → 0. Images 1 → 0. The new owner still loads both. Local EVM · Blocks 1 → 2 Next step Restart Remove evidenc",
+        "faultChanged": true,
+        "restart": true
+      },
+      {
+        "checkedAt": "2026-12-25T10:47:33.293Z",
+        "viewport": [
+          390,
+          844
+        ],
+        "status": "verified",
+        "networkErrors": [],
+        "pageErrors": [],
+        "externalHosts": [],
+        "captureMode": "Browser timer replay. No protocol latency measured.",
+        "http": 200,
+        "csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://validator.nymtech.net wss:; worker-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        "title": "One More Request · Nym",
+        "redirected": false,
+        "hardReload": true,
+        "initial": "One More Request Inspect evidence Try Nym live ↗ Who sees both? One collectible, three routes. Who can link your IP to the image you chose? Checking image… Beacon Island Illustration · Synthetic rehearsal Next step Restart Remove evidence Test direct load Network privacy only. Public wallet addresses, timing and collusion remain risks. Routing report ↗",
+        "overflowAt": [],
+        "middle": "One More Request Inspect evidence Try Nym live ↗ Who sees both? One collectible, three routes. Who can link your IP to the image you chose? Pause Beacon Island Illustration · Synthetic rehearsal Direct image ✓ Match · 72f533c136 Your IP Path Image host Yes Yes Image proxy ✓ Match · 72f533c136 Your IP Path Proxy Yes Yes Image host — Yes Nym mixnet ✓ Match · 72f533c136 Your IP Path Entry gateway Yes — Image host — Yes One operator gets both clues A proxy hides your IP from the host. The proxy itself still sees the image path. By design Next step Restart Remove evidence Test direct load Network privacy only. Public wallet addresses, timing and c",
+        "final": "One More Request Inspect evidence Try Nym live ↗ Who sees both? One collectible, three routes. Who can link your IP to the image you chose? Replay Beacon Island Illustration · Synthetic rehearsal Direct image ✓ Match · 72f533c136 Your IP Path Image host Yes Yes Image proxy ✓ Match · 72f533c136 Your IP Path Proxy Yes Yes Image host — Yes Nym mixnet ✓ Match · 72f533c136 Your IP Path Entry gateway Yes — Image host — Yes Evidence incomplete · Hold release We removed one image observation. The picture still looks right. The release check cannot pass. Fault injection · HOLD Next step Restart Restore evidence Test direct load Network privacy only. P",
+        "changed": true,
+        "evidence": "Close ✕ Routing evidence Recorded · Chrome 159 · BSC testnet 97 2026-12-25T10:29:30 UTC · 30 pairs · setup 13220 ms Service Direct Nym Chain ID 82 / 88 816 / 1423 Metadata 8 / 10 740 / 2002 PNG 9.5 / 11 2519.5 / 4310 All three 103 / 107 4117.5 / 7636 Median / p95 in ms · 30 of 30 batches per route. No rendering or ownership calls in these timings. Independent echo · Different source. Matched a listed exit. No raw address saved. First separate probe · 31032 ms setup. Finalized header 150518540. Local EVM · Token 103 changed owner. The old wallet made zero file requests after transfer. This was a separate local test. Release on hold. No combined destination records and testnet transfer. The orange outlines model joint visibility. Independent OHTTP relays could also split the clues. Full print digest",
+        "evidenceOpened": true,
+        "fault": "One More Request Inspect evidence Try Nym live ↗ Who sees both? One collectible, three routes. Who can link your IP to the image you chose? Resume Beacon Island Illustration · Synthetic rehearsal Direct image ✓ Match · 72f533c136 Your IP Path Image host Yes Yes Image proxy ✓ Match · 72f533c136 Your IP Path Proxy Yes Yes Image host — Yes Nym mixnet ✓ Match · 72f533c136 Your IP Path Entry gateway Yes — Image host — Yes The old wallet skips both files Token 103 changed hands. Metadata 1 → 0. Images 1 → 0. The new owner still loads both. Local EVM · Blocks 1 → 2 Next step Restart Remove evidence Test direct load Network privacy only. Public walle",
+        "faultChanged": true,
+        "restart": true
+      }
+    ],
+    "appStatus": "verified",
+    "video": {
+      "url": "https://one-more-request-kyuminkim.vercel.app/pitch.mp4",
+      "checkedAt": "2026-12-25T10:47:33.969Z",
+      "status": "verified",
+      "http": 200,
+      "mime": "video/mp4",
+      "length": 6793072,
+      "expectedDuration": 135,
+      "localSha256": "6a2fbf20e764eac0f7b0378ead36e87404c9d75ad6d368baca9f50eca7db3d67",
+      "remoteSha256": "6a2fbf20e764eac0f7b0378ead36e87404c9d75ad6d368baca9f50eca7db3d67",
+      "matchesLocal": true,
+      "directHttp": 200,
+      "duration": 135,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "end": 135,
+      "played": [
+        0,
+        135
+      ],
+      "decoded": 4050,
+      "dropped": 2955,
+      "ended": true,
+      "method": "Signed-out Chrome. Muted 8× playback to ended. Remote SHA-256 checked against the locally reviewed encode when available."
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "scope": "Isolated Chrome lifecycle, local lab document. Different asset after disconnect. No echo or RPC.",
+  "release": "HOLD",
+  "recordedAt": "2026-12-25T10:47:53.086Z",
+  "sdk": "3.1.2",
+  "tunnel": "0.3.7",
+  "assetCommit": "8b50823944ab1930414e3c7186984c71f8ede65f",
+  "hashes": {
+    "bundle": "3eeff2d363780c098bd875ddaaec2c0334cf0cb4a375cf59a59eeb4d2edd763c",
+    "sdkEntry": "3a7a5890bfa22edaa4ab75591890852f10674ab2709086415b94aba317d8b3e0",
+    "pngValidator": "a600d76dec8fc1bd5670b23cf5a86f744904261378e3647dcd1960c8a4290065",
+    "labClient": "3132767c50053bed44cec3bafcc0d558d2ac08fd06b895147091b0d948735291",
+    "headers": "2d853d8c96fbebdfa1bd08c26098d7bcdd781e9826f4c5c46bb820b147d3dfa2"
+  },
+  "steps": [
+    {
+      "stage": "before",
+      "status": "resolved",
+      "ms": 3.6,
+      "counts": {
+        "setup": 0,
+        "metadata": 0,
+        "disconnect": 0,
+        "png": 0
+      }
+    },
+    {
+      "stage": "setup",
+      "status": "resolved",
+      "state": "ready",
+      "ms": 11151.2,
+      "counts": {
+        "setup": 1,
+        "metadata": 0,
+        "disconnect": 0,
+        "png": 0
+      }
+    },
+    {
+      "stage": "metadata",
+      "status": "resolved",
+      "httpStatus": 200,
+      "bytes": 123,
+      "bodyConsumed": true,
+      "digestMatched": true,
+      "state": "ready",
+      "ms": 14318.1,
+      "counts": {
+        "setup": 1,
+        "metadata": 1,
+        "disconnect": 0,
+        "png": 0
+      }
+    },
+    {
+      "stage": "disconnect",
+      "status": "resolved",
+      "state": "shutdown",
+      "ms": 5.8,
+      "counts": {
+        "setup": 1,
+        "metadata": 1,
+        "disconnect": 1,
+        "png": 0
+      }
+    },
+    {
+      "stage": "png",
+      "status": "rejected",
+      "before": "shutdown",
+      "receivedResponse": false,
+      "reason": "closed transport",
+      "state": "shutdown",
+      "ms": 0.8,
+      "counts": {
+        "setup": 1,
+        "metadata": 1,
+        "disconnect": 1,
+        "png": 1
+      }
+    },
+    {
+      "stage": "after",
+      "status": "resolved",
+      "ms": 5.8,
+      "counts": {
+        "setup": 1,
+        "metadata": 1,
+        "disconnect": 1,
+        "png": 1
+      }
+    }
+  ],
+  "instrumentation": {
+    "expectedLocalControls": 2,
+    "localControls": [
+      "before",
+      "after"
+    ],
+    "servedLocalControls": [
+      "before",
+      "after"
+    ],
+    "directRawAttemptByContext": 0,
+    "directRawAttemptByRoute": 0,
+    "rawCspConsoleEvents": 0,
+    "unclassifiedBlockedRequests": 0,
+    "validatorHttpRequests": 7,
+    "websocketsBeforeDisconnect": 2,
+    "websocketsAfterDisconnect": 0,
+    "workersCreated": 1,
+    "unhandledPageErrors": 0,
+    "rawCsp": 0,
+    "otherCsp": 0,
+    "mainDocumentNavigations": 1,
+    "documentRawResourceTimings": 0
+  },
+  "outcome": "fresh read rejected after shutdown, no direct attempt observed",
+  "limits": [
+    "Local harness with project response headers, SDK and PNG validator. It is a different bundle from the deployed site.",
+    "Context request events, route interception, CSP diagnostics and document controls cannot attest worker, gateway or origin coverage.",
+    "There is no independent host collector, signed per-request attribution or exit comparison for this run. No universal routing claim.",
+    "A timeout leaves delivery unresolved. The post-observation window is finite."
+  ],
+  "browser": "159.0.8154.113",
+  "postAttemptObservationMs": 5000,
+  "directBrowserFallbackObserved": false,
+  "finishedAt": "2026-12-25T10:48:25.378Z"
+}

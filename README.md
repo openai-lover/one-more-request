@@ -1,5 +1,7 @@
 # One More Request
 
+[Interactive demo](https://one-more-request-kyuminkim.vercel.app/) · [English pitch](https://one-more-request-kyuminkim.vercel.app/pitch.mp4) · [Sponsor integration](https://github.com/openai-lover/one-more-request/blob/b2b1d2ab3a433b76ffd3b8ababcdfa14df50125e/src/transport/live.ts) · [Release checks](deployments/release.json)
+
 [Open the demo](https://one-more-request-kyuminkim.vercel.app/) · [Routing report](ROUTING_REPORT.md) · [Protected transport](src/transport/live.ts)
 
 1. Run the comparison. Find the operator that can see both clues.
@@ -16,3 +18,9 @@ Use Node 24.12+ and npm ci, npm run lint, npm test, npm run verify:case, npm run
 - In contracts, run npm ci and npm test for the independent loopback experiment. No token of value is involved.
 
 Built by KYUMIN KIM with Codex. SDK versions are locked. Manrope and Newsreader are self-hosted with their licenses. See [image provenance](art/ORIGIN.md). No anonymity guarantee or approval to ship a production wallet.
+
+## Reproducibility
+
+[Browser measurements](evidence/browser/README.md) · [Video and captions](media/README.md) · [Review decisions](review/decisions.md) · [Submission evidence](submission/requirements.md)
+
+The signed-out checks in the release record cover a browser demonstration and playback. They cannot establish live settlement, sponsor approval or acceptance by the event. To reproduce the web release, check out the source commit recorded there, install with npm ci, run npm run build and copy media/pitch.mp4, media/captions.en.srt and media/thumbnail.png into dist. Serve dist over HTTPS with the repository's headers when provided. Keep the prior build for rollback.

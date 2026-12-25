@@ -1,0 +1,1 @@
+An NFT image makes its own request. Who can see both your IP and its path? Compare a proxy with Nym, remove one observation and see why the release pauses. Includes a simulation and a separate live BSC testnet read. https://one-more-request-kyuminkim.vercel.app/

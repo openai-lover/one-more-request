@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-25T10:47:35.743Z",
+  "app": "https://one-more-request-kyuminkim.vercel.app/",
+  "browser": "159.0.8154.113",
+  "seen": [
+    "one-more-request-kyuminkim.vercel.app",
+    "validator.nymtech.net"
+  ],
+  "errors": [],
+  "state": "read completed",
+  "text": "Rechecked now · Block 150521791 · 11.1 s setup · 25.0 s total. PNG verified. Exit attribution pending.",
+  "png": 1,
+  "elapsedMs": 26504
+}

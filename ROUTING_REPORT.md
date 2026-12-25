@@ -41,3 +41,19 @@ A separate [local ERC-721 experiment](contracts/README.md) executed token 103 on
 ## Independent exit observation
 
 An explicitly authorized Chrome probe contacted api.ipify.org from separate contexts via direct fetch and mixFetch. The first pair differed but we could not parse the topology timestamp. We retained the inconclusive result. The second pair at 10:41:30 UTC also differed. The Nym response matched an exit_ipr candidate among 626 listed nodes, epoch 17. The topology snapshot was from 10:37:11 UTC, within the five-minute freshness rule. No original addresses or stable derivatives were recorded. Rerun only with the device operator's consent via node scripts/echo.mjs --consent-ipify-both. This is independent of the timed batches.
+
+## Deployed live button
+
+Each attempt used a clean Chrome context. These separate checks include setup and used the actual button. They are outside the warm sample. The total reported by the app ends after block revalidation and excludes the final display. The automation timer also includes page load and UI actions.
+
+| UTC start on 25 Dec | Observation | Public read |
+| --- | --- | --- |
+| [10:41:41](evidence/public/deployed.json) | BSC 150521052, setup 31.3 s, total 50.0 s, PNG verified | Completed with one unclassified console error |
+| [10:44:47](evidence/public/deployed-recheck.json) | Read incomplete after 38.959 s on the automation clock, no PNG | Inconclusive. A resource returned 404. Causality unknown. |
+| [10:47:35](evidence/public/deployed-final.json) | BSC 150521791, setup 11.1 s, total 25.0 s, PNG verified | Completed without console errors |
+
+These were three revisions of the same feature. Between the second and last checks we supplied a local favicon and made the last attempted stage visible if a read stops. Two of three attempts completed. This does not establish a failure rate or attribute any of these particular reads to the separate exit observation.
+
+## New asset after shutdown
+
+In a [separate browser lab](evidence/lifecycle/README.md) we consumed and validated the entire 123-byte metadata response. After explicit disconnection the SDK reported shutdown. The first request for the PNG in that fresh document failed with a closed transport in 0.8 ms. Both loopback controls were observed. During five seconds after the attempt no direct request or CSP violation was observed. [One recorded run](evidence/lifecycle/result.json) cannot rule out every worker or origin-side transmission. This test does not use the deployed bundle.
