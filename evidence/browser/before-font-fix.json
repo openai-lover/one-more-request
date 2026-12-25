@@ -1,0 +1,46 @@
+{
+  "start": "2026-12-25T10:39:11.958Z",
+  "source": "Isolated loopback server, production dist, browser profile without authentication. Key actions and SDK calls not requested.",
+  "browser": "Google Chrome 159.0.8154.113",
+  "filesHash": "4ecae1a9b536347d9b1600cb7ce45fcd9edbe2e1602944780955014f38742127",
+  "headers": [
+    "Content-Security-Policy",
+    "Referrer-Policy",
+    "X-Content-Type-Options",
+    "Permissions-Policy"
+  ],
+  "errors": [
+    {
+      "width": 1280,
+      "label": "Loading the font 'data:font/woff2;base64,(redacted)"
+    },
+    {
+      "width": 1440,
+      "label": "Loading the font 'data:font/woff2;base64,(redacted)"
+    },
+    {
+      "width": 1280,
+      "label": "Loading the font 'data:font/woff2;base64,(redacted)"
+    },
+    {
+      "width": 390,
+      "label": "Loading the font 'data:font/woff2;base64,(redacted)"
+    },
+    {
+      "width": 360,
+      "label": "Loading the font 'data:font/woff2;base64,(redacted)"
+    },
+    {
+      "width": 640,
+      "label": "Loading the font 'data:font/woff2;base64,(redacted)"
+    },
+    {
+      "width": 640,
+      "label": "Loading the font 'data:font/woff2;base64,(redacted)"
+    },
+    {
+      "width": 1280,
+      "label": "Loading the font 'data:font/woff2;base64,(redacted)"
+    }
+  ]
+}

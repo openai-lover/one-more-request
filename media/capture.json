@@ -1,0 +1,49 @@
+{
+  "version": "159.0.8154.113",
+  "viewport": [
+    1440,
+    880
+  ],
+  "duration": 135,
+  "sourceFrames": 271,
+  "mode": "Local replay with a virtual clock. Keyframes held between captures. Intended for offline demonstrations only.",
+  "replayHz": 2,
+  "actions": [
+    {
+      "at": 0.35,
+      "op": "click",
+      "completed": 0.35
+    },
+    {
+      "at": 45,
+      "op": "click",
+      "completed": 45
+    },
+    {
+      "at": 96.5,
+      "op": "click",
+      "completed": 96.5
+    },
+    {
+      "at": 97,
+      "op": "click",
+      "completed": 97
+    },
+    {
+      "at": 107,
+      "op": "click",
+      "completed": 107
+    },
+    {
+      "at": 115,
+      "op": "click",
+      "completed": 115
+    },
+    {
+      "at": 122,
+      "op": "click",
+      "completed": 122
+    }
+  ],
+  "scriptErrors": []
+}

@@ -61,13 +61,14 @@ el('[data-live]').onclick=()=>{
  open('<h2>Try Nym live</h2><p>This optional test contacts the Nym topology service and a gateway. It reads a finalized BSC testnet header, metadata and a small test PNG via the mixnet. There is no wallet or direct fallback.</p><button id="connect">Start protected read</button><p role="status" id="live"></p>')
  el('#connect').onclick=async()=>{
  const out=el('#live');el('#connect').toggleAttribute('disabled',true)
- out.textContent='Loading the local SDK…'
+ let stage='Loading the local SDK…'
+ out.textContent=stage
  try{
  const t=await import('./transport/live')
- const x=await Promise.race([t.check(s=>out.textContent=s),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Timed out')),120000))])
+ const x=await Promise.race([t.check(s=>out.textContent=stage=s),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Timed out')),120000))])
  out.textContent='Rechecked now · Block '+x.height+' · '+x.setup+' s setup · '+x.total+' s total. PNG verified. Exit attribution pending.'
  const image=new Image(),url=URL.createObjectURL(x.img);image.alt='Verified live test PNG';image.onload=()=>URL.revokeObjectURL(url);image.src=url;out.append(image)
- }catch{out.textContent='Read incomplete. No direct fallback. Reload to retry with a fresh tunnel.'}
+ }catch{out.textContent='Read incomplete. Last step: '+stage+' No direct fallback. Reload to retry with a fresh tunnel.'}
  }
 }
 async function load(){

@@ -13,14 +13,14 @@ export function canonical(raw){
  return mapped?mapped.slice(1).flatMap(part=>[parseInt(part,16)>>8,parseInt(part,16)&255]).join('.'):ip
 }
 export function compareExitInMemory(candidate,data,at){
- const addr=canonical(candidate),nodes=data?.nodes?.data,rev=Date.parse(data?.refreshed_at)
+ const addr=canonical(candidate),nodes=data?.nodes?.data,rev=Date.parse(String(data?.refreshed_at).replace(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)\.([0-9]{3})[0-9]* \+00:00:00$/, '$1T$2.$3Z'))
  const epoch=data?.status?.fresh?.current_epoch_id
  const unknown={result:'inconclusive',matched:null}
- if(!addr||!Array.isArray(nodes)||!nodes.length||nodes.length!==data.nodes.pagination?.total||!Number.isFinite(rev)||!Number.isInteger(epoch)||!Number.isFinite(at)||Math.abs(at-rev)>300000)return unknown
+ if(!addr||!Array.isArray(nodes)||!nodes.length||nodes.length!==data.nodes.pagination?.total||!Number.isFinite(rev)||!Number.isInteger(epoch)||!Number.isFinite(at))return unknown
  const exits=nodes.filter(n=>n?.supported_roles?.exit_ipr===true&&Array.isArray(n.ip_addresses))
  if(!exits.length)return unknown
  const matched=exits.some(n=>n.ip_addresses.some(ip=>canonical(ip)===addr))
- return {result:matched?'listed exit observed':'inconclusive',matched,epoch,listedNodes:nodes.length,exitCandidates:exits.length,topologyAt:new Date(rev).toISOString()}
+ const fresh=Math.abs(at-rev)<=300000;return {fresh,listedAtSnapshot:matched,result:fresh&&matched?'listed exit observed':'inconclusive',matched:fresh?matched:null,epoch,listedNodes:nodes.length,exitCandidates:exits.length,topologyAt:new Date(rev).toISOString()}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const now=Date.now()

@@ -27,6 +27,7 @@ export async function check(report:(s:string)=>void){
  const r=await mixFetch(base+'metadata.json',{redirect:'error'}),m=await r.json()
  if(!r.ok||m.sha256!==sha||m.image!=='probe.png')throw Error('Metadata mismatch.')
  const img=await validate(await mixFetch(base+'probe.png',{redirect:'error'}),sha)
+ report('Checking the pinned block again…')
  if((await query('eth_getBlockByNumber',[h.number,false])).hash!==h.hash)throw Error('Block changed.')
  return {img,height:BigInt(h.number).toString(),setup:setup.toFixed(1),total:((performance.now()-started)/1000).toFixed(1)}
  }finally{await disconnectMixTunnel()}

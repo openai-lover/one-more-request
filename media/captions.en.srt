@@ -1,0 +1,123 @@
+1
+00:00:00,000 --> 00:00:04,000
+Three copies of one picture.
+
+2
+00:00:04,000 --> 00:00:08,000
+Who sees both my IP and the card I chose?
+
+3
+00:00:08,000 --> 00:00:13,000
+In this simulation, the
+image host sees both.
+
+4
+00:00:13,000 --> 00:00:18,000
+A proxy hides my address from the
+host, but it still sees both clues.
+
+5
+00:00:18,000 --> 00:00:22,000
+With Nym, the entry gateway sees my IP.
+
+6
+00:00:22,000 --> 00:00:27,000
+The host sees the path
+and an exit address.
+
+7
+00:00:27,000 --> 00:00:32,000
+Now transfer the card in our test case.
+
+8
+00:00:32,000 --> 00:00:37,000
+The old wallet checks
+ownership and skips both files.
+
+9
+00:00:37,000 --> 00:00:41,000
+Remove one observation. The
+picture still looks right.
+
+10
+00:00:41,000 --> 00:00:45,000
+Would you ship this build?
+
+11
+00:00:45,000 --> 00:00:51,000
+Now open the measurements. This
+is a separate browser test.
+
+12
+00:00:51,000 --> 00:00:57,000
+We used the Nym software to fetch a
+test image and a finalized header.
+
+13
+00:00:57,000 --> 00:01:03,000
+That first tunnel took
+thirty one seconds to open.
+
+14
+00:01:03,000 --> 00:01:09,000
+For the benchmark we used our
+own image and a fresh session.
+
+15
+00:01:09,000 --> 00:01:14,000
+We alternated the order
+of thirty paired runs.
+
+16
+00:01:14,000 --> 00:01:20,000
+Those calls covered a testnet chain
+ID, metadata, and a small image.
+
+17
+00:01:20,000 --> 00:01:25,000
+An address change alone
+would tell us very little.
+
+18
+00:01:25,000 --> 00:01:31,000
+We still need matched evidence from
+the destinations and the browser.
+
+19
+00:01:31,000 --> 00:01:37,000
+The host can see a path. The
+entry gateway can see a visitor.
+
+20
+00:01:37,000 --> 00:01:41,000
+Try a direct image load in the rule test.
+
+21
+00:01:41,000 --> 00:01:47,000
+Even if the browser blocks the
+request, the attempt fails the build.
+
+22
+00:01:47,000 --> 00:01:51,000
+Missing observations have
+a different consequence.
+
+23
+00:01:51,000 --> 00:01:56,000
+The test holds the release
+until the evidence is complete.
+
+24
+00:01:56,000 --> 00:02:02,000
+In our sample, the slow end of the Nym
+comparison was about eight seconds.
+
+25
+00:02:02,000 --> 00:02:08,000
+This protects a network path. Wallet
+addresses can still be public.
+
+26
+00:02:08,000 --> 00:02:15,000
+Run the comparison. Which observer
+could put both clues together?

@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-25T10:44:47.647Z",
+  "app": "https://one-more-request-kyuminkim.vercel.app/",
+  "browser": "159.0.8154.113",
+  "seen": [
+    "one-more-request-kyuminkim.vercel.app",
+    "validator.nymtech.net"
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "state": "inconclusive",
+  "text": "Read incomplete. No direct fallback. Reload to retry with a fresh tunnel.",
+  "png": 0,
+  "elapsedMs": 38959
+}
