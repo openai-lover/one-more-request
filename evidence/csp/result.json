@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "recordedAt": "2026-12-25T16:12:42.264Z",
+  "scope": "Local production assets in an isolated browser. One secondary loopback origin. No Nym tunnel or live hosts.",
+  "releaseDecision": "HOLD",
+  "result": "three deliberate direct loads blocked by enforced CSP",
+  "offLoopbackRouteAttempts": 0,
+  "webSocketAttempts": 0,
+  "uncaughtErrors": 0,
+  "unexpectedViolations": 0,
+  "unexpectedCollectorHits": 0,
+  "trials": [
+    {
+      "phase": "before",
+      "observations": [
+        {
+          "api": "fetch",
+          "loaded": true,
+          "error": false,
+          "timeout": false,
+          "violations": [],
+          "atCollector": 1
+        },
+        {
+          "api": "xhr",
+          "loaded": true,
+          "error": false,
+          "timeout": false,
+          "violations": [],
+          "atCollector": 1
+        },
+        {
+          "api": "img",
+          "loaded": true,
+          "error": false,
+          "timeout": false,
+          "violations": [],
+          "atCollector": 1
+        }
+      ]
+    },
+    {
+      "phase": "application",
+      "observations": [
+        {
+          "api": "fetch",
+          "loaded": false,
+          "error": true,
+          "timeout": false,
+          "violations": [
+            {
+              "directive": "connect-src",
+              "disposition": "enforce",
+              "targetMatches": true,
+              "policyMatches": true,
+              "trusted": true
+            }
+          ],
+          "atCollector": 0
+        },
+        {
+          "api": "xhr",
+          "loaded": false,
+          "error": true,
+          "timeout": false,
+          "violations": [
+            {
+              "directive": "connect-src",
+              "disposition": "enforce",
+              "targetMatches": true,
+              "policyMatches": true,
+              "trusted": true
+            }
+          ],
+          "atCollector": 0
+        },
+        {
+          "api": "img",
+          "loaded": false,
+          "error": true,
+          "timeout": false,
+          "violations": [
+            {
+              "directive": "img-src",
+              "disposition": "enforce",
+              "targetMatches": true,
+              "policyMatches": true,
+              "trusted": true
+            }
+          ],
+          "atCollector": 0
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "observations": [
+        {
+          "api": "fetch",
+          "loaded": true,
+          "error": false,
+          "timeout": false,
+          "violations": [],
+          "atCollector": 1
+        },
+        {
+          "api": "xhr",
+          "loaded": true,
+          "error": false,
+          "timeout": false,
+          "violations": [],
+          "atCollector": 1
+        },
+        {
+          "api": "img",
+          "loaded": true,
+          "error": false,
+          "timeout": false,
+          "violations": [],
+          "atCollector": 1
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "A direct request was induced by test code, not by the live Nym button.",
+    "The collector is a second local HTTP origin, not GitHub, a chain RPC or a real exit.",
+    "No packet capture, complete worker coverage or deployed-site CSP can be inferred from this run."
+  ],
+  "referenceCommit": "b2b1d2ab3a433b76ffd3b8ababcdfa14df50125e",
+  "hashes": {
+    "index": "9a23e0ca8f3378046c50f75d66bd51b040569a73930b66de7c9c540bb47eebcd",
+    "allAssets": "3483d29c46e6902ae195bceca299c2a44a694368bc82dccdfbfa17b53bb1a903",
+    "headers": "2d853d8c96fbebdfa1bd08c26098d7bcdd781e9826f4c5c46bb820b147d3dfa2",
+    "run": "52634183ce2cbbb9391a38644606dbdadbd63b72643cf551516fade26747f5ac",
+    "verify": "21e35b223d4e35cfdb4ae1d118af9bb9e07726fc255fc985e27cbe46fc41b1be"
+  },
+  "browser": "159.0.8154.113",
+  "playwright": "1.62.1",
+  "node": "v25.9.0",
+  "applicationResponseHeadersMatch": true,
+  "applicationReady": true,
+  "sameOriginMetadataMatches": true,
+  "finishedAt": "2026-12-25T16:12:44.878Z"
+}

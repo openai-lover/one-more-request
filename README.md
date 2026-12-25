@@ -10,6 +10,8 @@
 
 The comparison uses three copies of the bundled PNG. Joint visibility is a design inference. Live requests, local contract execution, and synthetic failures are separate experiments. No public wallet connection or financial action is offered.
 
+The [local browser bypass check](evidence/csp/README.md) observed three enforced blocks and six successful controls. Verify the saved record with `node evidence/csp/check.mjs`. No tunnel or public endpoint was involved in this control.
+
 ## A second Nym read
 
 In a [fresh Node SDK run](evidence/public/node-tunnel.json), mixFetch read BSC testnet block 150518540 before and after fetching the pinned JSON and PNG. Both block hashes matched the earlier [Chrome compatibility read](evidence/public/compatibility.json) and [two public RPCs](evidence/public/read-check.json). Both file digests matched the direct controls. After disconnect, the first request to a different host in this process failed with a closed transport. **Release stays on hold.** The local observers cannot independently establish the exit or what the destination received.

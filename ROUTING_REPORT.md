@@ -38,6 +38,12 @@ The live path has an explicit allowlist, a single setup promise, a one-shot tunn
 
 A separate [local ERC-721 experiment](contracts/README.md) executed token 103 on Anvil 31337. The old viewer requested both files before transfer and neither afterward. A new-owner control requested both. Those are loopback counts. They are independent of BSC 97 and Nym. The displayed full-size image digest and smaller network payload digest are distinct.
 
+## Browser bypass control
+
+The [local production build test](evidence/csp/README.md) targeted a second loopback origin with fetch, XMLHttpRequest and an image element. Chrome 159 enforced the same CSP string recorded for both deployed viewports. Two connect-src violations and one img-src violation were recorded. The collector received zero of the three deliberately induced direct loads. A separate positive control document reached the same collector on all six attempts surrounding the test. The app's own same-origin metadata read also succeeded.
+
+This [record](evidence/csp/result.json) tests browser enforcement on local production assets. The UI rule test is synthetic. The local browser did not initiate an SDK tunnel or contact a public data host. A blocked attempt in a normal user session would still fail the release policy. The test gives no assurance about paths outside this check. Run `node evidence/csp/check.mjs` to check the saved evidence offline.
+
 ## Independent exit observation
 
 An explicitly authorized Chrome probe contacted api.ipify.org from separate contexts via direct fetch and mixFetch. The first pair differed but we could not parse the topology timestamp. We retained the inconclusive result. The second pair at 10:41:30 UTC also differed. The Nym response matched an exit_ipr candidate among 626 listed nodes, epoch 17. The topology snapshot was from 10:37:11 UTC, within the five-minute freshness rule. No original addresses or stable derivatives were recorded. Rerun only with the device operator's consent via node scripts/echo.mjs --consent-ipify-both. This is independent of the timed batches.

@@ -32,8 +32,8 @@ Use the linked HackQuest brief for the selected partner. The following checks co
 | Real flow comparison | [Raw sample](../evidence/timing.csv) | 30 paired warm runs, three stages, 180 completed reads. |
 | Same echo | [First](../evidence/public/echo-first.json) and [second](../evidence/public/exit.json) | The first comparison was inconclusive. The second pair differed and matched a fresh exit list. Independent of other runs. |
 | BNB functionality | [Deployed sample](../evidence/public/deployed.json), [follow-up](../evidence/public/deployed-recheck.json) and [ERC-721 test](../contracts/README.md) | One completed read and one inconclusive retry in those builds. Only a local ownership transfer. |
-| Leakage tests | [Policy](../src/policy.ts) | Synthetic decision matrix. No claim of complete traffic isolation. |
-| Entry | [Draft](form.en.md) and [link record](links.json) | See the saved form and account check above. |
+| Leakage tests | [Browser control](../evidence/csp/README.md) and [policy](../src/policy.ts) | The local production build blocked three direct loads to a second loopback origin. All six controls reached it. The separate decision matrix is synthetic. No claim of complete traffic isolation. |
+| Entry | [Saved entry fields](form.en.md) and [link record](links.json) | See the saved form and account check above. |
 
 The [final isolated public run](../evidence/public/deployed-final.json) completed a read at block 150521791 and verified the PNG. The separate [shutdown experiment](../evidence/lifecycle/result.json) rejected one request for a previously unread image. The release still lacks independent origin records and a matched testnet transfer.
 
