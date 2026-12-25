@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-25T10:22:42.167Z",
+  "sdk": "@nymproject/mix-fetch 3.1.2",
+  "chrome": "159.0.8154.113",
+  "scope": "Independent compatibility check only. Third-party test PNG. No controlled host, echo or exit match.",
+  "events": [
+    {
+      "s": "Starting tunnel",
+      "ms": 468
+    },
+    {
+      "s": "Tunnel ready. Checking public test PNG.",
+      "ms": 31499
+    },
+    {
+      "s": "PNG received. Checking testnet.",
+      "ms": 38390
+    }
+  ],
+  "blocked": [],
+  "result": {
+    "setupMs": 31032,
+    "pngMs": 6891,
+    "bytes": 8090,
+    "sha256": "541a1ef5373be3dc49fc542fd9a65177b664aec01c8d8608f99e6ec95577d8c1",
+    "network": "0x61",
+    "height": "0x8f8bb0c",
+    "hash": "0x78fe6974424bba5f91b3e0066a181baca780d4cf4e0ca9fef3840803607aaf1d",
+    "totalMs": 47844
+  },
+  "elapsedMs": 48311
+}
