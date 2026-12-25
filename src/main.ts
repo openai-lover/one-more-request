@@ -6,6 +6,7 @@ import {decide,example} from './policy'
 import stats from '../evidence/run.json'
 import local from '../contracts/local.json'
 import compat from '../evidence/public/compatibility.json'
+import echo from '../evidence/public/exit.json'
 import lab from '../evidence/public/lab.json'
 const el=(s:string)=>document.querySelector<HTMLElement>(s)!
 const dialog=document.querySelector('dialog')!
@@ -16,6 +17,7 @@ const ticks=[0,8,18,27,37]
 let i=-1,timer=0,active=false,deadline=0,left=0,direct=false
 let viable=false
 function draw(){
+ el('[data-fault]').textContent=i===4&&!direct?'Restore evidence':'Remove evidence'
  const injected=i===4||direct,gate=decide(example(['ok','ok',injected?'missing':'ok']),direct)
  document.querySelectorAll<HTMLElement>('article').forEach((a,j)=>{
  a.classList.toggle('show',i>=1||direct)
@@ -50,11 +52,11 @@ function pause(){clearTimeout(timer);left=Math.max(1,deadline-performance.now())
 el('[data-run]').onclick=()=>{if(active)pause();else if(i<0||i===4||direct)go(0,true);else{schedule();draw()}}
 el('[data-restart]').onclick=()=>go(-1)
 el('[data-next]').onclick=()=>go(Math.min(4,i+1))
-el('[data-fault]').onclick=()=>go(4)
+el('[data-fault]').onclick=()=>go(i===4&&!direct?3:4)
 el('[data-direct]').onclick=()=>go(4,false,true)
 el('[data-close]').onclick=()=>dialog.close()
 function open(html:string){if(active)pause();el('#body').innerHTML=html;dialog.showModal()}
-el('[data-evidence]').onclick=()=>open('<h2>Routing evidence</h2><b>Recorded · Chrome '+lab.chrome.split('.')[0]+' · BSC testnet 97</b><p>'+lab.startedAt.slice(0,19)+' UTC · 30 pairs · setup '+lab.first.ms+' ms</p><table><tr><th>Service</th><th>Direct</th><th>Nym</th></tr>'+(['RPC','metadata','PNG','batch'] as const).map((k,j)=>'<tr><td>'+['Chain ID','Metadata','PNG','All three'][j]+'</td>'+[stats.Direct,stats.Nym].map(s=>'<td>'+s[k].median+' / '+s[k].p95+'</td>').join('')+'</tr>').join('')+'</table><small>Median / p95 in ms · 30 of 30 batches per route. No rendering or ownership calls in these timings.</small><p>First separate probe · '+compat.result.setupMs+' ms setup. Finalized header '+parseInt(compat.result.height,16)+'.</p><p>Local EVM · Token 103 changed owner. The old wallet made zero file requests after transfer. This was a separate local test.</p><p><b>Release on hold.</b> No combined destination records and testnet transfer. The orange outlines model joint visibility. Independent OHTTP relays could also split the clues.</p><details><summary>Full print digest</summary><code>'+digest+'</code></details>')
+el('[data-evidence]').onclick=()=>open('<h2>Routing evidence</h2><b>Recorded · Chrome '+lab.chrome.split('.')[0]+' · BSC testnet 97</b><p>'+lab.startedAt.slice(0,19)+' UTC · 30 pairs · setup '+lab.first.ms+' ms</p><table><tr><th>Service</th><th>Direct</th><th>Nym</th></tr>'+(['RPC','metadata','PNG','batch'] as const).map((k,j)=>'<tr><td>'+['Chain ID','Metadata','PNG','All three'][j]+'</td>'+[stats.Direct,stats.Nym].map(s=>'<td>'+s[k].median+' / '+s[k].p95+'</td>').join('')+'</tr>').join('')+'</table><small>Median / p95 in ms · 30 of 30 batches per route. No rendering or ownership calls in these timings.</small><p>Independent echo · '+(echo.different&&echo.matched?'Different source. Matched a listed exit.':'Exit unconfirmed.')+' No raw address saved.</p><p>First separate probe · '+compat.result.setupMs+' ms setup. Finalized header '+parseInt(compat.result.height,16)+'.</p><p>Local EVM · Token 103 changed owner. The old wallet made zero file requests after transfer. This was a separate local test.</p><p><b>Release on hold.</b> No combined destination records and testnet transfer. The orange outlines model joint visibility. Independent OHTTP relays could also split the clues.</p><details><summary>Full print digest</summary><code>'+digest+'</code></details>')
 el('[data-live]').onclick=()=>{
  open('<h2>Try Nym live</h2><p>This optional test contacts the Nym topology service and a gateway. It reads a finalized BSC testnet header, metadata and a small test PNG via the mixnet. There is no wallet or direct fallback.</p><button id="connect">Start protected read</button><p role="status" id="live"></p>')
  el('#connect').onclick=async()=>{

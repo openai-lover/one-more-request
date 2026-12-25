@@ -1,0 +1,19 @@
+{
+  "scope": "Isolated Chrome experiment, independent of the latency run",
+  "service": "https://api.ipify.org",
+  "topology": "https://validator.nymtech.net/api/v1/unstable/nym-nodes/skimmed/exit-gateways/all",
+  "utc": "2026-12-25T10:41:08.483Z",
+  "result": "listed exit observed",
+  "matched": true,
+  "directAttempts": 1,
+  "tunneledEchoAttempts": 1,
+  "setupMs": 12577,
+  "different": true,
+  "comparedAt": "2026-12-25T10:41:30.763Z",
+  "fresh": true,
+  "listedAtSnapshot": true,
+  "epoch": 17,
+  "listedNodes": 626,
+  "exitCandidates": 626,
+  "topologyAt": "2026-12-25T10:37:11.691Z"
+}
