@@ -58,15 +58,15 @@ el('[data-close]').onclick=()=>dialog.close()
 function open(html:string){if(active)pause();el('#body').innerHTML=html;dialog.showModal()}
 el('[data-evidence]').onclick=()=>open('<h2>Routing evidence</h2><b>Recorded · Chrome '+lab.chrome.split('.')[0]+' · BSC testnet 97</b><p>'+lab.startedAt.slice(0,19)+' UTC · 30 pairs · setup '+lab.first.ms+' ms</p><table><tr><th>Service</th><th>Direct</th><th>Nym</th></tr>'+(['RPC','metadata','PNG','batch'] as const).map((k,j)=>'<tr><td>'+['Chain ID','Metadata','PNG','All three'][j]+'</td>'+[stats.Direct,stats.Nym].map(s=>'<td>'+s[k].median+' / '+s[k].p95+'</td>').join('')+'</tr>').join('')+'</table><small>Median / p95 in ms · 30 of 30 batches per route. No rendering or ownership calls in these timings.</small><p>Independent echo · '+(echo.different&&echo.matched?'Different source. Matched a listed exit.':'Exit unconfirmed.')+' No raw address saved.</p><p>First separate probe · '+compat.result.setupMs+' ms setup. Finalized header '+parseInt(compat.result.height,16)+'.</p><p>Local EVM · Token 103 changed owner. The old wallet made zero file requests after transfer. This was a separate local test.</p><p><b>Release on hold.</b> No combined destination records and testnet transfer. The orange outlines model joint visibility. Independent OHTTP relays could also split the clues.</p><details><summary>Full print digest</summary><code>'+digest+'</code></details>')
 el('[data-live]').onclick=()=>{
- open('<h2>Try Nym live</h2><p>This optional test contacts the Nym topology service and a gateway. It reads a finalized BSC testnet block and runs a temporary NFT transfer via eth_call. The old and new owner checks can fetch test files via Nym. No transaction is broadcast. There is no wallet or direct fallback.</p><button id="connect">Start protected read</button><p role="status" id="live"></p>')
+ open('<h2>Try Nym live</h2><p>This optional test contacts the Nym topology service and a gateway. It reads a finalized BSC testnet block and runs a temporary NFT transfer via eth_call. The old and new owner checks can fetch test files via Nym. No transaction is broadcast. There is no wallet or direct fallback.</p><label class="opt-in"><input id="with-echo" type="checkbox" autocomplete="off"> Also check two ipify echoes via Nym. The echo service can observe exit addresses and timing. This app compares them in memory with the public Nym list. The service may keep logs.</label><button id="connect">Start protected read</button><p role="status" id="live"></p>')
  el('#connect').onclick=async()=>{
- const out=el('#live');el('#connect').toggleAttribute('disabled',true)
+ const consent=document.querySelector<HTMLInputElement>('#with-echo')!;consent.disabled=true;const out=el('#live');el('#connect').toggleAttribute('disabled',true)
  let stage='Loading the local SDK…'
  out.textContent=stage
  try{
  const t=await import('./transport/live')
- const x=await Promise.race([t.check(s=>out.textContent=stage=s),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Timed out')),120000))])
- out.textContent='Rechecked now · Block '+x.height+' · '+x.setup+' s setup · '+x.total+' s total. Transfer simulated · File reads '+x.counts.join(' → ')+'. PNG verified. Exit attribution pending.'
+ const x=await Promise.race([t.check(s=>out.textContent=stage=s,consent.checked),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Timed out')),150000))])
+ out.textContent='Rechecked now · Block '+x.height+' · '+x.setup+' s setup · '+x.total+' s total. Transfer simulated · File reads '+x.counts.join(' → ')+'. PNG verified. '+(consent.checked?(validPair(x.observation)?'ipify observed the same listed exit twice. Other destinations remain unconfirmed.':'Echo check inconclusive.'):'No exit check requested.')
  const image=new Image(),url=URL.createObjectURL(x.img);image.alt='Verified live test PNG';image.onload=()=>URL.revokeObjectURL(url);image.src=url;out.append(image)
  }catch{out.textContent='Read incomplete. Last step: '+stage+' No direct fallback. Reload to retry with a fresh tunnel.'}
  }
@@ -82,17 +82,27 @@ async function load(){
 }
 load().catch(()=>{el('#verdict').textContent='Invalid or missing image · Hold release';el('[data-run]').textContent='Image unavailable'})
 
-import capture from '../evidence/public/ownership-nym.json'
-import {exercise} from './transport/ownership'
+import {audit} from './transport/audit'
+import {validPair} from './transport/observer'
 el('[data-verify-now]').onclick=async()=>{
- open('<small>BEACON 103 &nbsp; / &nbsp; BSC TESTNET &nbsp; / &nbsp; SAVED NYM RESPONSE</small><h2>Who may load the image?</h2><div data-verify-result role="status">Checking the recorded result and two local files…</div>')
+ open('<small>BEACON 103 &nbsp; / &nbsp; RECORDED NYM SESSION</small><h2>One tunnel. Two exit checks.</h2><div data-verify-result role="status">Checking the recorded result and two local files…</div>')
  const box=el('[data-verify-result]')
  try{
-  if(capture.status!=='checked'||capture.block!==capture.repeat||capture.route!=='nym'||capture.chainWrites!==0)throw Error('Record mismatch')
-  const replay=await exercise(capture.output,capture.height,url=>fetch('/'+url.split('/').pop(),{redirect:'error',cache:'no-store'}),()=>{})
-  if(replay.counts.join(',')!==capture.counts.join(',')||replay.img.size!==capture.imageBytes)throw Error('Failed control')
-  box.innerHTML='<p>Same token. One simulated transfer. Only the owner can trigger the file reads in this viewer.</p><div class="lanes">'+['Before transfer','Former owner','New owner'].map((s,i)=>'<div><b>'+s+'</b><strong>'+replay.counts[i]+'</strong>'+(i===1?'Files skipped':'JSON + PNG')+'</div>').join('')+'</div><p><b>Local replay matched.</b> The saved Nym run took '+(capture.elapsed/1000).toFixed(1)+' s at block '+Number(capture.height)+'. The block hash matched on both reads.</p><p>One unsigned eth_call simulated the transfer. No token moved. Counts measure requests in the client. The image itself is public.</p><button id="connect">Try Nym live ↗</button>'
+  const result=await audit(url=>fetch('/'+url.split('/').pop(),{redirect:'error',cache:'no-store'}))
+  const {observation:o}=result
+  box.innerHTML='<p>BSC testnet · Block '+result.height+' · '+(result.elapsed/1000).toFixed(1)+' s in Node. A simulated transfer gated the file reads below. No NFT moved.</p><div class="lanes">'+['Before transfer','Former owner','New owner'].map((s,i)=>'<div><b>'+s+'</b><strong>'+result.counts[i]+'</strong>'+(i===1?'Files skipped':'JSON + PNG')+'</div>').join('')+'</div><div class="echo-panel"><b>ipify · Before files</b><b>After files</b><span>'+o.before.when.slice(11,19)+' UTC · Listed</span><span id="second-echo"></span><strong data-pair></strong></div><p>One Nym session. No IP retained. These echoes cannot verify what the RPC or image host saw.</p><div class="audit-actions"><button data-omit-echo></button><button id="connect">Try Nym live ↗</button></div>'
   box.dataset.state='measured'
+  let removed=false
+  const update=()=>{
+   const matched=validPair({...o,after:removed?null:o.after})
+   el('#second-echo').textContent=removed?'Missing · Test':o.after.when.slice(11,19)+' UTC · Listed'
+   el('[data-pair]').textContent=matched?'Same listed exit on both checks':'Hold · One echo cannot confirm a pair'
+   el('[data-omit-echo]').textContent=removed?'Restore second echo':'Remove second echo'
+   el('.echo-panel').classList.toggle('incomplete',!matched)
+   el('[data-omit-echo]').setAttribute('aria-pressed',String(removed))
+  }
+  update()
+  el('[data-omit-echo]').onclick=()=>{removed=!removed;update()}
   el('#connect').onclick=()=>{dialog.close();el('[data-live]').click()}
- }catch{box.textContent='Hold · The saved response or file did not match.'}
+ }catch{box.textContent='Hold · The saved observation or file did not match.'}
 }

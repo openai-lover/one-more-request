@@ -42,7 +42,9 @@
   "checks": [
     2,
     42,
+    48,
     57,
+    66,
     73,
     134
   ],
@@ -103,24 +105,24 @@
       "Would you ship this build?"
     ],
     [
-      45.2,
-      50.5,
-      "Here is a saved response from a real Nym tunnel."
+      45.12,
+      50.35,
+      "We used one Nym connection for this entire test."
     ],
     [
-      51,
-      57.5,
-      "We simulated one token transfer on BNB testnet. No token moved."
+      50.62,
+      56.35,
+      "An echo service saw the same listed exit before and after."
     ],
     [
-      58,
-      63.6,
-      "Watch the file requests. Two, zero, then two again."
+      56.62,
+      62.85,
+      "A simulated transfer changed the file requests from two to zero, then two."
     ],
     [
-      64,
-      68.6,
-      "The old viewer skipped both files."
+      63.12,
+      68.85,
+      "The transfer was simulated. We still need server logs."
     ],
     [
       69,
@@ -185,8 +187,18 @@
   ],
   "website": "one-more-request-kyuminkim.vercel.app",
   "verification": [
-    44.8,
+    44.75,
     69,
-    "Local replay matched"
+    "Same listed exit on both checks"
+  ],
+  "changes": [
+    [
+      63.5,
+      "[data-omit-echo]"
+    ],
+    [
+      67,
+      "[data-omit-echo]"
+    ]
   ]
 }

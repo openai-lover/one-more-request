@@ -1,5 +1,9 @@
 # Account check · SUBMITTED
 
+## Current browser check
+
+Verify transfer replays one real Nym session on BSC testnet. A simulated transfer changed the viewer’s file requests from 2 to 0 to 2. Before and after, ipify observed the same listed exit. Remove an echo to see the check pause. The Node run took 71.538 seconds. Raw IPs were discarded. No token moved. The RPC and image host did not supply independent logs.
+
 2026-12-25 UTC · [Website](https://one-more-request-kyuminkim.vercel.app/) · [Pitch](https://one-more-request-kyuminkim.vercel.app/pitch.mp4) · [X post](https://x.com/AlphaGgang/status/2136669248785375462) · [Event](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon)
 
 The [HackQuest project](https://www.hackquest.io/ko/projects/One-More-Request) received a submission success message for Nym. The BNB Privacy Hackathon dashboard listed this entry. The saved four URLs and both track selections matched on reopening. Judging eligibility and prize results are separate.

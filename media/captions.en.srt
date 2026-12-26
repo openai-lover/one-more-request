@@ -44,23 +44,24 @@ picture still looks right.
 Would you ship this build?
 
 11
-00:00:45,200 --> 00:00:50,500
-Here is a saved response
-from a real Nym tunnel.
+00:00:45,120 --> 00:00:50,350
+We used one Nym connection
+for this entire test.
 
 12
-00:00:51,000 --> 00:00:57,500
-We simulated one token transfer
-on BNB testnet. No token moved.
+00:00:50,620 --> 00:00:56,350
+An echo service saw the same
+listed exit before and after.
 
 13
-00:00:58,000 --> 00:01:03,600
-Watch the file requests.
-Two, zero, then two again.
+00:00:56,620 --> 00:01:02,850
+A simulated transfer changed the file
+requests from two to zero, then two.
 
 14
-00:01:04,000 --> 00:01:08,600
-The old viewer skipped both files.
+00:01:03,120 --> 00:01:08,850
+The transfer was simulated.
+We still need server logs.
 
 15
 00:01:09,000 --> 00:01:14,000

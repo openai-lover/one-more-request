@@ -26,7 +26,7 @@ No stage failures among 180 warm reads. p95 uses rank 29 of 30 successful sample
 | Gateway | TLS WebSocket chosen by the SDK | Entry can see client IP. Gateway selection and traffic timing are observable. |
 | Testnet BSC RPC | mixFetch HTTPS POST to bsc-testnet-dataseed.bnbchain.org | Chain ID, finalized header and pinned height cross-check. The IPR sees a destination IP and port. |
 | Metadata and test PNG | mixFetch HTTPS GET to raw.githubusercontent.com | GitHub sees a request path and egress IP. The protected page disallows direct fetch to either data host. |
-| Echo | Isolated opt-in lab only, api.ipify.org | Separate source comparison, independent of batch and site measurements. No raw addresses retained by this tool. Third-party log retention is outside our control. |
+| Echo | api.ipify.org, separate opt-in | The earlier lab compared a direct and a tunneled response. The new viewer only attempts two tunneled echoes if the checkbox is selected. The app retains no raw addresses. Third-party log retention is outside our control. |
 | Comparative lab and first compatibility test | Direct controls scoped to a lab page and fresh profile. httpbin.org is only a preliminary mixFetch target. | No credentials or wallet input. No general-purpose relay. |
 | Evidence and external references | Local summaries, optional user-initiated outbound navigation to GitHub | A link click leaves the site. No individual card query. |
 
@@ -109,3 +109,21 @@ At BSC 97 finalized block 150669419, the [Node SDK run](evidence/public/ownershi
 The optional live button runs this same session at a fresh block with mixFetch. The old single-image public button tests above describe the earlier revision. The signed-in user is never requested. Verify transfer rechecks the saved result with same-origin local files. Both paths restrict the metadata location to the fixed GitHub asset in the coverage table. The browser cannot infer that the origin received a request or that a viewer has exclusive access to a public file. An independent destination record, matched exit, and a persistent two-height testnet transfer are still pending. Release remains on hold.
 
 Rebuild and compare the request bytes using `node scripts/compile-session.mjs`. Run `npm test` for modified-field checks. To make fresh public test reads with a consenting operator, run `node scripts/ownership.mjs --nym` or, on a separate isolated control, `node scripts/ownership.mjs --direct`. The direct control exposes the control device to RPC and GitHub. The Nym operator and gateway can observe bootstrap. The probes never use a wallet.
+
+## Two echoes in the same tunnel
+
+On 26 December 2026 the [Node experiment](scripts/session-audit.mjs) used the same [transport](src/transport/live.ts) as the live viewer. A preliminary attempt stopped during tunnel setup, before any echo. The [completed run](evidence/public/session-audit.json) used one TLS-protected Nym session and the public BSC testnet dataseed. It checked chain 97, a finalized header, the temporary transfer in one eth_call, and the header hash again after fetching the files. Both file pairs passed the digest checks. No transaction was sent.
+
+| Observation | UTC | Result |
+| --- | --- | --- |
+| First ipify response, plain IPv4 | 08:47:52.948 | Listed exit address. Snapshot age 280.932 s. |
+| File reads between observations | Same SDK session | Two for the original viewer, zero for the former owner, two for the new owner. |
+| Second ipify response, JSON | 08:48:10.746 | Same listed address. Snapshot age 298.730 s. |
+
+Both topology fetches returned the same Nym snapshot with 623 entries, epoch 39, refreshed at 08:43:12.016 UTC. The second comparison was close to our five-minute limit. The comparator requires complete pagination, a matching IPv4 entry with exit_ipr enabled, and a snapshot aged −15 to 300 seconds at each observation. The 15-second future tolerance covers clock skew. Different exits or an unavailable record leave the paired claim unconfirmed. The two times do not represent independent topology sources.
+
+The outer fetch guard allowed only the validator. Its counter observed nine calls. No blocked direct fetch or direct Undici HTTP event to the three data hosts was seen. This monitor cannot observe every transport. It also cannot identify the exit used for a particular BSC or GitHub request. The comparison relies solely on the addresses returned by ipify. We saved the comparison flags, times, aggregate topology counts and public synthetic contract output. No raw address, address digest or stable proxy identifier was saved. The summary is unsigned. The service operators may keep logs.
+
+The [local audit](src/transport/audit.ts) checks the redacted timeline and replays file reads against bundled samples. It cannot independently verify historical source addresses. The [control tests](tests/session.test.mjs) reject a missing or stale echo, a different exit, a reversed timeline, bypass observations and altered ownership evidence.
+
+To repeat with the device operator’s consent, run `node scripts/session-audit.mjs --consent-ipify-tunnel-only`. The command sends both echo requests via Nym, never a direct comparison. It prints an aggregate record without replacing the sample. The browser’s optional checkbox is off by default. Its topology requests are direct to the same validator already used at startup. Browser permissions or network conditions may prevent a result. The live browser echo option was not measured in this Node run. The timeout bounds local observation and does not prove network cancellation. Release stays on hold pending matched RPC and image-host records and a persistent transfer.

@@ -20,13 +20,13 @@
 
 00:00:41  Would you ship this build?
 
-00:00:45  Here is a saved response from a real Nym tunnel.
+00:00:45  We used one Nym connection for this entire test.
 
-00:00:51  We simulated one token transfer on BNB testnet. No token moved.
+00:00:50  An echo service saw the same listed exit before and after.
 
-00:00:58  Watch the file requests. Two, zero, then two again.
+00:00:56  A simulated transfer changed the file requests from two to zero, then two.
 
-00:01:04  The old viewer skipped both files.
+00:01:03  The transfer was simulated. We still need server logs.
 
 00:01:09  We alternated the order of thirty paired runs.
 

@@ -1,0 +1,81 @@
+{
+  "start": "2026-12-26T08:47:03.287Z",
+  "scope": "Nym Node SDK, fixed public BSC and asset reads. Two tunneled ipify echoes only. No requests to an origin log collector.",
+  "net": {
+    "validator": 9,
+    "directDataHttp": 0,
+    "blocked": 0
+  },
+  "steps": [
+    {
+      "stage": "Opening a Nym tunnel…",
+      "at": 37
+    },
+    {
+      "stage": "Checking the finalized BSC testnet block…",
+      "at": 11712
+    },
+    {
+      "stage": "Running Beacon #103 on BSC testnet · read only…",
+      "at": 34286
+    },
+    {
+      "stage": "Checking the first tunneled echo…",
+      "at": 40465
+    },
+    {
+      "stage": "Before transfer · Checking both files…",
+      "at": 51178
+    },
+    {
+      "stage": "Former owner · No files requested",
+      "at": 63027
+    },
+    {
+      "stage": "New owner · Verifying both files…",
+      "at": 63027
+    },
+    {
+      "stage": "Checking the second tunneled echo…",
+      "at": 66015
+    },
+    {
+      "stage": "Checking the pinned block again…",
+      "at": 68924
+    }
+  ],
+  "release": "HOLD",
+  "chainWrites": 0,
+  "checked": true,
+  "observation": {
+    "before": {
+      "when": "2026-12-26T08:47:52.948Z",
+      "topologyAt": "2026-12-26T08:43:12.016Z",
+      "nodes": 623,
+      "epoch": 39,
+      "fresh": true,
+      "listed": true
+    },
+    "after": {
+      "when": "2026-12-26T08:48:10.746Z",
+      "topologyAt": "2026-12-26T08:43:12.016Z",
+      "nodes": 623,
+      "epoch": 39,
+      "fresh": true,
+      "listed": true
+    },
+    "same": true
+  },
+  "block": "0x1ce1dffa33ab163ca936eca98388bcd8e445062310929e8e9c6ed8ee0e6d73d1",
+  "height": "150697451",
+  "counts": [
+    2,
+    0,
+    2
+  ],
+  "output": "0x00000000000000000000000000000000000000000000000000000000000000610000000000000000000000000000000000000000000000000000000008fb75eb0000000000000000000000000000000000000000000000000000000000000067000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001b03aadf7a06d68a90fb05a9a2857e10d119fe4cee55f37113896fdd907a3c5926f5750628a82b5ccabae8a8de882c365425f9f2358912fdd98bd934d27da0f28",
+  "imageBytes": 17377,
+  "setupSeconds": "11.7",
+  "end": "2026-12-26T08:48:14.826Z",
+  "elapsedMs": 71538
+}

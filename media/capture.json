@@ -7,11 +7,11 @@
   "duration": 135,
   "sourceFrames": 271,
   "verification": {
-    "start": 44.8,
+    "start": 44.75,
     "end": 69,
-    "measuredClickMs": 161,
-    "text": "Same token. One simulated transfer. Only the owner can trigger the file reads in this viewer.\n\nBefore transfer\n2\nJSON + PNG\nFormer owner\n0\nFiles skipped\nNew owner\n2\nJSON + PNG\n\nLocal replay matched. The saved Nym run took 47.1 s at block 150669419. The block hash matched on both reads.\n\nOne unsigned eth_call simulated the transfer. No token moved. Counts measure requests in the client. The image itself is public.\n\nTry Nym live ↗",
-    "second": "",
+    "measuredClickMs": 117,
+    "text": "BSC testnet · Block 150697451 · 71.5 s in Node. A simulated transfer gated the file reads below. No NFT moved.\n\nBefore transfer\n2\nJSON + PNG\nFormer owner\n0\nFiles skipped\nNew owner\n2\nJSON + PNG\nipify · Before files\nAfter files\n08:47:52 UTC · Listed\n08:48:10 UTC · Listed\nSame listed exit on both checks\n\nOne Nym session. No IP retained. These echoes cannot verify what the RPC or image host saw.\n\nRemove second echo\nTry Nym live ↗",
+    "second": " · BSC testnet · Block 150697451 · 71.5 s in Node. A simulated transfer gated the file reads below. No NFT moved.\n\nBefore transfer\n2\nJSON + PNG\nFormer owner\n0\nFiles skipped\nNew owner\n2\nJSON + PNG\nipify · Before files\nAfter files\n08:47:52 UTC · Listed\nMissing · Test\nHold · One echo cannot confirm a pair\n\nOne Nym session. No IP retained. These echoes cannot verify what the RPC or image host saw.\n\nRestore second echo\nTry Nym live ↗ · BSC testnet · Block 150697451 · 71.5 s in Node. A simulated transfer gated the file reads below. No NFT moved.\n\nBefore transfer\n2\nJSON + PNG\nFormer owner\n0\nFiles skipped\nNew owner\n2\nJSON + PNG\nipify · Before files\nAfter files\n08:47:52 UTC · Listed\n08:48:10 UTC · Listed\nSame listed exit on both checks\n\nOne Nym session. No IP retained. These echoes cannot verify what the RPC or image host saw.\n\nRemove second echo\nTry Nym live ↗",
     "scope": "Separate real-clock check on the production build. Hold times in video are editorial."
   },
   "mode": "Local replay with a virtual clock. Keyframes held between captures. Intended for offline demonstrations only.",
