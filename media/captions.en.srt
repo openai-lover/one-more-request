@@ -44,24 +44,23 @@ picture still looks right.
 Would you ship this build?
 
 11
-00:00:45,000 --> 00:00:51,000
-Now open the measurements. This
-is a separate browser test.
+00:00:45,200 --> 00:00:50,500
+Here is a saved response
+from a real Nym tunnel.
 
 12
-00:00:51,000 --> 00:00:57,000
-We used the Nym software to fetch a
-test image and a finalized header.
+00:00:51,000 --> 00:00:57,500
+We simulated one token transfer
+on BNB testnet. No token moved.
 
 13
-00:00:57,000 --> 00:01:03,000
-That first tunnel took
-thirty one seconds to open.
+00:00:58,000 --> 00:01:03,600
+Watch the file requests.
+Two, zero, then two again.
 
 14
-00:01:03,000 --> 00:01:09,000
-For the benchmark we used our
-own image and a fresh session.
+00:01:04,000 --> 00:01:08,600
+The old viewer skipped both files.
 
 15
 00:01:09,000 --> 00:01:14,000

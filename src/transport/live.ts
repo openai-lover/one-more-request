@@ -1,8 +1,7 @@
 import {setupMixTunnel,mixFetch,disconnectMixTunnel} from '@nymproject/mix-fetch'
-import {validate} from './png'
-const base='https://raw.githubusercontent.com/openai-lover/one-more-request/8b50823944ab1930414e3c7186984c71f8ede65f/public/'
+import {exercise} from './ownership'
+import session from './session.json'
 const rpc='https://bsc-testnet-dataseed.bnbchain.org/'
-const sha='6f5750628a82b5ccabae8a8de882c365425f9f2358912fdd98bd934d27da0f28'
 let startup:Promise<void>|undefined,used=false
 export async function check(report:(s:string)=>void){
  if(used)throw Error('Reload before opening a new tunnel.')
@@ -23,12 +22,11 @@ export async function check(report:(s:string)=>void){
  if(await query('eth_chainId',[])!=='0x61')throw Error('Unexpected chain.')
  const h=await query('eth_getFinalizedHeader',[-3])
  if(!/^0x[0-9a-f]+$/i.test(h.number)||!/^0x[0-9a-f]{64}$/i.test(h.hash))throw Error('Incomplete header.')
- report('Fetching the pinned test metadata and PNG…')
- const r=await mixFetch(base+'metadata.json',{redirect:'error'}),m=await r.json()
- if(!r.ok||m.sha256!==sha||m.image!=='probe.png')throw Error('Metadata mismatch.')
- const img=await validate(await mixFetch(base+'probe.png',{redirect:'error'}),sha)
+ report('Running Beacon #103 on BSC testnet · read only…')
+ const abi=await query('eth_call',[{data:session.data},h.number])
+ const {img,counts}=await exercise(abi,h.number,url=>mixFetch(url,{redirect:'error'}),report)
  report('Checking the pinned block again…')
  if((await query('eth_getBlockByNumber',[h.number,false])).hash!==h.hash)throw Error('Block changed.')
- return {img,height:BigInt(h.number).toString(),setup:setup.toFixed(1),total:((performance.now()-started)/1000).toFixed(1)}
+ return {img,counts,height:BigInt(h.number).toString(),setup:setup.toFixed(1),total:((performance.now()-started)/1000).toFixed(1)}
  }finally{await disconnectMixTunnel()}
 }

@@ -20,13 +20,13 @@
 
 00:00:41  Would you ship this build?
 
-00:00:45  Now open the measurements. This is a separate browser test.
+00:00:45  Here is a saved response from a real Nym tunnel.
 
-00:00:51  We used the Nym software to fetch a test image and a finalized header.
+00:00:51  We simulated one token transfer on BNB testnet. No token moved.
 
-00:00:57  That first tunnel took thirty one seconds to open.
+00:00:58  Watch the file requests. Two, zero, then two again.
 
-00:01:03  For the benchmark we used our own image and a fresh session.
+00:01:04  The old viewer skipped both files.
 
 00:01:09  We alternated the order of thirty paired runs.
 

@@ -1,5 +1,11 @@
 # One More Request
 
+## Judge walkthrough · 26 December 2026
+
+Verify transfer checks a recorded Nym run at a finalized BSC testnet block. A temporary Beacon transfer in one unsigned eth_call gated the viewer's file reads at 2, 0 and 2. Try Nym live repeats the test with a new tunnel. No NFT moved on chain. Independent destination logs remain open.
+
+[Open the interactive check](https://one-more-request-kyuminkim.vercel.app/) · [Watch the new pitch](https://one-more-request-kyuminkim.vercel.app/pitch.mp4) · [Verification capture](media/capture.json)
+
 [Interactive demo](https://one-more-request-kyuminkim.vercel.app/) · [English pitch](https://one-more-request-kyuminkim.vercel.app/pitch.mp4) · [Sponsor integration](https://github.com/openai-lover/one-more-request/blob/b2b1d2ab3a433b76ffd3b8ababcdfa14df50125e/src/transport/live.ts) · [Release checks](deployments/release.json)
 
 [Open the demo](https://one-more-request-kyuminkim.vercel.app/) · [Routing report](ROUTING_REPORT.md) · [Protected transport](src/transport/live.ts)

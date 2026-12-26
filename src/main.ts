@@ -58,7 +58,7 @@ el('[data-close]').onclick=()=>dialog.close()
 function open(html:string){if(active)pause();el('#body').innerHTML=html;dialog.showModal()}
 el('[data-evidence]').onclick=()=>open('<h2>Routing evidence</h2><b>Recorded · Chrome '+lab.chrome.split('.')[0]+' · BSC testnet 97</b><p>'+lab.startedAt.slice(0,19)+' UTC · 30 pairs · setup '+lab.first.ms+' ms</p><table><tr><th>Service</th><th>Direct</th><th>Nym</th></tr>'+(['RPC','metadata','PNG','batch'] as const).map((k,j)=>'<tr><td>'+['Chain ID','Metadata','PNG','All three'][j]+'</td>'+[stats.Direct,stats.Nym].map(s=>'<td>'+s[k].median+' / '+s[k].p95+'</td>').join('')+'</tr>').join('')+'</table><small>Median / p95 in ms · 30 of 30 batches per route. No rendering or ownership calls in these timings.</small><p>Independent echo · '+(echo.different&&echo.matched?'Different source. Matched a listed exit.':'Exit unconfirmed.')+' No raw address saved.</p><p>First separate probe · '+compat.result.setupMs+' ms setup. Finalized header '+parseInt(compat.result.height,16)+'.</p><p>Local EVM · Token 103 changed owner. The old wallet made zero file requests after transfer. This was a separate local test.</p><p><b>Release on hold.</b> No combined destination records and testnet transfer. The orange outlines model joint visibility. Independent OHTTP relays could also split the clues.</p><details><summary>Full print digest</summary><code>'+digest+'</code></details>')
 el('[data-live]').onclick=()=>{
- open('<h2>Try Nym live</h2><p>This optional test contacts the Nym topology service and a gateway. It reads a finalized BSC testnet header, metadata and a small test PNG via the mixnet. There is no wallet or direct fallback.</p><button id="connect">Start protected read</button><p role="status" id="live"></p>')
+ open('<h2>Try Nym live</h2><p>This optional test contacts the Nym topology service and a gateway. It reads a finalized BSC testnet block and runs a temporary NFT transfer via eth_call. The old and new owner checks can fetch test files via Nym. No transaction is broadcast. There is no wallet or direct fallback.</p><button id="connect">Start protected read</button><p role="status" id="live"></p>')
  el('#connect').onclick=async()=>{
  const out=el('#live');el('#connect').toggleAttribute('disabled',true)
  let stage='Loading the local SDK…'
@@ -66,7 +66,7 @@ el('[data-live]').onclick=()=>{
  try{
  const t=await import('./transport/live')
  const x=await Promise.race([t.check(s=>out.textContent=stage=s),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Timed out')),120000))])
- out.textContent='Rechecked now · Block '+x.height+' · '+x.setup+' s setup · '+x.total+' s total. PNG verified. Exit attribution pending.'
+ out.textContent='Rechecked now · Block '+x.height+' · '+x.setup+' s setup · '+x.total+' s total. Transfer simulated · File reads '+x.counts.join(' → ')+'. PNG verified. Exit attribution pending.'
  const image=new Image(),url=URL.createObjectURL(x.img);image.alt='Verified live test PNG';image.onload=()=>URL.revokeObjectURL(url);image.src=url;out.append(image)
  }catch{out.textContent='Read incomplete. Last step: '+stage+' No direct fallback. Reload to retry with a fresh tunnel.'}
  }
@@ -81,3 +81,18 @@ async function load(){
  viable=true;el('[data-run]').removeAttribute('disabled');draw()
 }
 load().catch(()=>{el('#verdict').textContent='Invalid or missing image · Hold release';el('[data-run]').textContent='Image unavailable'})
+
+import capture from '../evidence/public/ownership-nym.json'
+import {exercise} from './transport/ownership'
+el('[data-verify-now]').onclick=async()=>{
+ open('<small>BEACON 103 &nbsp; / &nbsp; BSC TESTNET &nbsp; / &nbsp; SAVED NYM RESPONSE</small><h2>Who may load the image?</h2><div data-verify-result role="status">Checking the recorded result and two local files…</div>')
+ const box=el('[data-verify-result]')
+ try{
+  if(capture.status!=='checked'||capture.block!==capture.repeat||capture.route!=='nym'||capture.chainWrites!==0)throw Error('Record mismatch')
+  const replay=await exercise(capture.output,capture.height,url=>fetch('/'+url.split('/').pop(),{redirect:'error',cache:'no-store'}),()=>{})
+  if(replay.counts.join(',')!==capture.counts.join(',')||replay.img.size!==capture.imageBytes)throw Error('Failed control')
+  box.innerHTML='<p>Same token. One simulated transfer. Only the owner can trigger the file reads in this viewer.</p><div class="lanes">'+['Before transfer','Former owner','New owner'].map((s,i)=>'<div><b>'+s+'</b><strong>'+replay.counts[i]+'</strong>'+(i===1?'Files skipped':'JSON + PNG')+'</div>').join('')+'</div><p><b>Local replay matched.</b> The saved Nym run took '+(capture.elapsed/1000).toFixed(1)+' s at block '+Number(capture.height)+'. The block hash matched on both reads.</p><p>One unsigned eth_call simulated the transfer. No token moved. Counts measure requests in the client. The image itself is public.</p><button id="connect">Try Nym live ↗</button>'
+  box.dataset.state='measured'
+  el('#connect').onclick=()=>{dialog.close();el('[data-live]').click()}
+ }catch{box.textContent='Hold · The saved response or file did not match.'}
+}

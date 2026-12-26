@@ -1,0 +1,42 @@
+{
+  "previousRevision": "6c271282330f28243505feb9ff2c5338ccad3fbd",
+  "scope": "The site archive is a static production build. Deployment status is checked separately. Prior release records describe the preceding cut.",
+  "tests": 14,
+  "version": "2026-12-26",
+  "sourceFiles": {
+    "deployments/web.tar.gz": "182a5c87b8da0ccd515b8ecff117bcd0984d209564288a34a6c0105878e1cfbd",
+    "media/pitch.mp4": "76c672355b5adb9e8f58d9df2e0c0b2c52dff667d7aed55450c6aef11e9ca5b1",
+    "media/captions.en.srt": "64acc8ad80be6da7b2db0a61c8c0aea8d20a009de13784065eab01c8038b70ce",
+    "media/thumbnail.png": "649f5fe349f2f65396fa965883d20d6e2df1e2b3aa9830a94d852a17abe0e064"
+  },
+  "assets": {
+    "assets/index-qI8pvc1z.css": "091f8c8717a1470a802c96bf43ddf9e466020fdd26fe407ed28078d9761c5daa",
+    "assets/index-tTExmwQ5.js": "7faf5c3b008d1107985617cd6ed702d3bf00982543468835d65352729bbabbbb",
+    "assets/live-4USR9qz1.js": "bacfc644d9af9ea4026f79638a9a9f4fd14f0772292e630ab663a38b8c9a075b",
+    "assets/manrope-cyrillic-ext-wght-normal-CjXd_BBD.woff2": "3c09135e88bbfcd848e99be137710afbb615a8d9a73c5c48e6cb0245a162af1d",
+    "assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2": "447c49583b1b735cc6f566151db1d24354cec41076c55dd98455cfbde9e806c1",
+    "assets/manrope-greek-wght-normal-DYTlBpHj.woff2": "e507c109c31789b33994646b457ee288639324516357250607c9b1398186e069",
+    "assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2": "2f7335119075b2079f1d882530bbc18728461612bf90743203d73a74a48f4d9b",
+    "assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e",
+    "assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2": "dbf64d973b3987844df30992c93f47d24ac8935ee8c9b1e320942aeb1b367703",
+    "assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2": "ac6fa9ed533278f4c8fd3ae44a1fc78c7df736040237ab86fc1160d020af0af2",
+    "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757",
+    "assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2": "f0dcc9795666850cc4cd8d50d55c44d48d9103cc86f552b4a12f0793eb915840",
+    "index.html": "5cad6de590d224955d04a69457caece6394e7fce8fc3fee379b413edb1742c31",
+    "island.png": "72f533c136d4645d11303c205b884afeedc3bab6ea4b4a7139925a726ad27e25",
+    "manrope-license.txt": "638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21",
+    "mark.svg": "42bc0357d97e4b38f2585735d31fdc50a80b9276b074ab11aeba01210142d15c",
+    "metadata.json": "dc26cff8cad89b16827a0661ae459ff0de0da8f35871cd6380ecb0a8706b3a1b",
+    "newsreader-license.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+    "probe.png": "6f5750628a82b5ccabae8a8de882c365425f9f2358912fdd98bd934d27da0f28"
+  },
+  "duration": 135,
+  "verification": {
+    "start": 44.8,
+    "end": 69,
+    "measuredClickMs": 161,
+    "text": "Same token. One simulated transfer. Only the owner can trigger the file reads in this viewer.\n\nBefore transfer\n2\nJSON + PNG\nFormer owner\n0\nFiles skipped\nNew owner\n2\nJSON + PNG\n\nLocal replay matched. The saved Nym run took 47.1 s at block 150669419. The block hash matched on both reads.\n\nOne unsigned eth_call simulated the transfer. No token moved. Counts measure requests in the client. The image itself is public.\n\nTry Nym live ↗",
+    "second": "",
+    "scope": "Separate real-clock check on the production build. Hold times in video are editorial."
+  }
+}

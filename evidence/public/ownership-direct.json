@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-26T05:16:39.711Z",
+  "route": "direct",
+  "method": "BSC 97 eth_call, transient Beacon transfer",
+  "chainWrites": 0,
+  "status": "checked",
+  "steps": [
+    [
+      "eth_chainId",
+      1
+    ],
+    [
+      "eth_getFinalizedHeader",
+      308
+    ],
+    [
+      "eth_call",
+      362
+    ],
+    [
+      "Before transfer · Checking both files…",
+      435
+    ],
+    [
+      "Former owner · No files requested",
+      1113
+    ],
+    [
+      "New owner · Verifying both files…",
+      1113
+    ],
+    [
+      "eth_getBlockByNumber",
+      1152
+    ]
+  ],
+  "height": "0x8fb0838",
+  "block": "0x54b1129c8766e90a5136bd4b40e5d709fa264a95909d73214d40cddb72bde6a6",
+  "output": "0x00000000000000000000000000000000000000000000000000000000000000610000000000000000000000000000000000000000000000000000000008fb08380000000000000000000000000000000000000000000000000000000000000067000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001b03aadf7a06d68a90fb05a9a2857e10d119fe4cee55f37113896fdd907a3c5926f5750628a82b5ccabae8a8de882c365425f9f2358912fdd98bd934d27da0f28",
+  "counts": [
+    2,
+    0,
+    2
+  ],
+  "imageBytes": 17377,
+  "repeat": "0x54b1129c8766e90a5136bd4b40e5d709fa264a95909d73214d40cddb72bde6a6",
+  "elapsed": 1219
+}

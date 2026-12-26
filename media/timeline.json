@@ -38,13 +38,12 @@
       "[data-close]"
     ]
   ],
-  "thumb": 24,
+  "thumb": 57,
   "checks": [
     2,
-    20,
-    40,
-    62,
-    92,
+    42,
+    57,
+    73,
     134
   ],
   "viewport": [
@@ -104,24 +103,24 @@
       "Would you ship this build?"
     ],
     [
-      45,
-      51,
-      "Now open the measurements. This is a separate browser test."
+      45.2,
+      50.5,
+      "Here is a saved response from a real Nym tunnel."
     ],
     [
       51,
-      57,
-      "We used the Nym software to fetch a test image and a finalized header."
+      57.5,
+      "We simulated one token transfer on BNB testnet. No token moved."
     ],
     [
-      57,
-      63,
-      "That first tunnel took thirty one seconds to open."
+      58,
+      63.6,
+      "Watch the file requests. Two, zero, then two again."
     ],
     [
-      63,
-      69,
-      "For the benchmark we used our own image and a fresh session."
+      64,
+      68.6,
+      "The old viewer skipped both files."
     ],
     [
       69,
@@ -184,5 +183,10 @@
       "Run the comparison. Which observer could put both clues together?"
     ]
   ],
-  "website": "one-more-request-kyuminkim.vercel.app"
+  "website": "one-more-request-kyuminkim.vercel.app",
+  "verification": [
+    44.8,
+    69,
+    "Local replay matched"
+  ]
 }
