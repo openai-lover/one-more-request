@@ -1,6 +1,6 @@
 # Account check · SUBMITTED
 
-2026-12-25 UTC · [Website](https://one-more-request-kyuminkim.vercel.app/) · [Pitch](https://one-more-request-kyuminkim.vercel.app/pitch.mp4) · [X post](https://x.com/bakincoin/status/2136419838977568952) · [Event](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon)
+2026-12-25 UTC · [Website](https://one-more-request-kyuminkim.vercel.app/) · [Pitch](https://one-more-request-kyuminkim.vercel.app/pitch.mp4) · [X post](https://x.com/AlphaGgang/status/2136669248785375462) · [Event](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon)
 
 The [HackQuest project](https://www.hackquest.io/ko/projects/One-More-Request) received a submission success message for Nym. The BNB Privacy Hackathon dashboard listed this entry. The saved four URLs and both track selections matched on reopening. Judging eligibility and prize results are separate.
 

@@ -12,7 +12,7 @@ Codebase URL — https://github.com/openai-lover/one-more-request
 
 App website URL — https://one-more-request-kyuminkim.vercel.app/
 
-URL of your X post introducing the product — https://x.com/bakincoin/status/2136419838977568952
+URL of your X post introducing the product — https://x.com/AlphaGgang/status/2136669248785375462
 
 Video pitch URL — https://one-more-request-kyuminkim.vercel.app/pitch.mp4
 
